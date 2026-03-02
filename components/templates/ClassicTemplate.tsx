@@ -3,6 +3,9 @@ import { useState } from 'react';
 
 export default function ClassicTemplate({ menu, theme, setSelectedItem }: any) {
   const [activeCategory, setActiveCategory] = useState<number>(0);
+  
+  // 🚀 حالة فتح وإغلاق البطاقة المنبثقة
+  const [activeItem, setActiveItem] = useState<any>(null);
 
   return (
     <div className="min-h-screen text-gray-900 pb-10 font-sans selection:bg-blue-100" dir="rtl" style={{ background: `linear-gradient(180deg, ${theme.light} 0%, rgba(248,249,250,1) 40%, rgba(248,249,250,1) 100%)` }}>
@@ -62,10 +65,15 @@ export default function ClassicTemplate({ menu, theme, setSelectedItem }: any) {
             <div key={`cat-${idx}`} className="animate-fade-in-up">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 pb-8">
                 {category.items?.map((item: any, i: number) => (
-                  <div key={i} onClick={() => setSelectedItem(item)} className="bg-white rounded-[1.5rem] overflow-hidden shadow-sm border border-white flex flex-col hover:shadow-lg transition-all group cursor-pointer active:scale-[0.98]">
+                  <div key={i} onClick={() => { setActiveItem(item); if(setSelectedItem) setSelectedItem(item); }} className="bg-white rounded-[1.5rem] overflow-hidden shadow-sm border border-white flex flex-col hover:shadow-lg transition-all group cursor-pointer active:scale-[0.98]">
                     <div className="w-full aspect-square bg-gray-50 relative overflow-hidden">
                       {item.image ? <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <div className="w-full h-full flex items-center justify-center text-gray-200" style={{ backgroundColor: theme.light }}><span className="text-3xl">🍽️</span></div>}
-                      <div className="absolute top-2 right-2 px-2.5 py-1 rounded-lg shadow-sm font-black text-xs z-10" style={{ backgroundColor: '#fff', color: theme.primary }}>₪{item.price}</div>
+                      
+                      {/* 🚀 التعديل هون: السعر صار بالزاوية اليسرى السفلية مع تصميم أنيق */}
+                      <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl shadow-md font-black text-sm z-10 bg-white/95 backdrop-blur-sm" style={{ color: theme.primary }} dir="ltr">
+                        ₪{item.price}
+                      </div>
+                      
                     </div>
                     <div className="p-4 flex flex-col flex-1 bg-white">
                       <h3 className="font-bold text-gray-900 text-sm leading-tight mb-1">{item.name}</h3>
@@ -78,6 +86,46 @@ export default function ClassicTemplate({ menu, theme, setSelectedItem }: any) {
           );
         })}
       </main>
+
+      {/* البطاقة المنبثقة (Modal) مع السعر أسفل اليسار */}
+      {activeItem && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity"
+          onClick={() => setActiveItem(null)}
+          dir="rtl"
+        >
+          <div 
+            className="bg-white rounded-[2rem] overflow-hidden w-full max-w-md shadow-2xl relative animate-fade-in" 
+            onClick={e => e.stopPropagation()} 
+          >
+            <button 
+              onClick={() => setActiveItem(null)} 
+              className="absolute top-4 right-4 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/70 z-10 transition-colors text-sm"
+            >
+              ✖
+            </button>
+            
+            {activeItem.image && (
+              <div className="w-full h-56 bg-gray-100 relative">
+                <img src={activeItem.image} alt={activeItem.name} className="w-full h-full object-cover" />
+              </div>
+            )}
+            
+            <div className="p-6 pb-20 relative min-h-[160px]">
+              <h3 className="text-2xl font-black text-gray-900 mb-2">{activeItem.name}</h3>
+              {activeItem.description && (
+                <p className="text-gray-600 font-medium leading-relaxed">{activeItem.description}</p>
+              )}
+              
+              <div className="absolute bottom-6 left-6">
+                <span className="font-black text-xl px-4 py-2 rounded-2xl shadow-sm border border-[#eee9df]" style={{ backgroundColor: theme?.light || '#f4f1ea', color: theme?.primary || '#203c25' }} dir="ltr">
+                  ₪{activeItem.price || '0'}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

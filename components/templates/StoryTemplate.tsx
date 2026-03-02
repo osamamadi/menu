@@ -1,6 +1,10 @@
 "use client";
+import { useState } from 'react'; // 🚀 ضفنا الـ useState هون
 
 export default function StoryTemplate({ menu, theme, setSelectedItem }: any) {
+  // 🚀 حالة فتح وإغلاق البطاقة المنبثقة
+  const [activeItem, setActiveItem] = useState<any>(null);
+
   return (
     <div className="min-h-screen text-white pb-20 font-sans" dir="rtl" style={{ background: `linear-gradient(to bottom, #000000, ${theme.primary}20, #000000)` }}>
       <header className="fixed top-0 left-0 right-0 z-40 bg-gradient-to-b from-black/90 to-transparent pt-6 pb-10 px-4 flex items-center gap-3 pointer-events-none">
@@ -19,7 +23,7 @@ export default function StoryTemplate({ menu, theme, setSelectedItem }: any) {
             </h2>
             <div className="space-y-6">
               {category.items?.map((item: any, i: number) => (
-                <div key={i} onClick={() => setSelectedItem(item)} className="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl bg-gray-900 cursor-pointer group border border-white/10">
+                <div key={i} onClick={() => { setActiveItem(item); if(setSelectedItem) setSelectedItem(item); }} className="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl bg-gray-900 cursor-pointer group border border-white/10">
                   {item.image ? (
                     <img src={item.image} alt={item.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   ) : (
@@ -40,6 +44,47 @@ export default function StoryTemplate({ menu, theme, setSelectedItem }: any) {
           </div>
         ))}
       </main>
+
+      {/* 🚀 البطاقة المنبثقة (Modal) مع السعر أسفل اليسار */}
+      {activeItem && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity"
+          onClick={() => setActiveItem(null)}
+          dir="rtl"
+        >
+          <div 
+            className="bg-white rounded-[2rem] overflow-hidden w-full max-w-md shadow-2xl relative animate-fade-in" 
+            onClick={e => e.stopPropagation()} 
+          >
+            <button 
+              onClick={() => setActiveItem(null)} 
+              className="absolute top-4 right-4 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/70 z-10 transition-colors text-sm"
+            >
+              ✖
+            </button>
+            
+            {activeItem.image && (
+              <div className="w-full h-56 bg-gray-100 relative">
+                <img src={activeItem.image} alt={activeItem.name} className="w-full h-full object-cover" />
+              </div>
+            )}
+            
+            <div className="p-6 pb-20 relative min-h-[160px]">
+              <h3 className="text-2xl font-black text-gray-900 mb-2">{activeItem.name}</h3>
+              {activeItem.description && (
+                <p className="text-gray-600 font-medium leading-relaxed">{activeItem.description}</p>
+              )}
+              
+              {/* السعر: أسفل يسار البطاقة */}
+              <div className="absolute bottom-6 left-6">
+                <span className="font-black text-xl px-4 py-2 rounded-2xl shadow-sm border border-[#eee9df]" style={{ backgroundColor: theme?.light || '#f4f1ea', color: theme?.primary || '#203c25' }}>
+                  {activeItem.price || '0'} ₪
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

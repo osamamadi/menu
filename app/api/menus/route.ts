@@ -1,28 +1,20 @@
 import { NextResponse } from 'next/server';
-import dbConnect from '../../../lib/db';
-import Menu from '../../../lib/models/Menu';
+import dbConnect from '@/lib/db';
+import Menu from '@/lib/models/Menu';
 
-export async function POST(req: Request) {
+export async function GET() {
   try {
+    // 1. الاتصال بقاعدة البيانات
     await dbConnect();
-    const body = await req.json();
-
-    // توليد رابط (Slug) فريد للمطعم عشان الرابط يطلع أنيق
-    if (!body.slug) {
-      body.slug = body.restaurantName.replace(/\s+/g, '-').toLowerCase() + '-' + Date.now();
-    }
-
-    // ✨ المونجو هون رح يحفظ الـ body كامل بما فيه حقل الـ template
-    const newMenu = await Menu.create(body);
-
-    return NextResponse.json({ 
-      success: true, 
-      id: newMenu._id, 
-      slug: newMenu.slug 
-    }, { status: 201 });
-
-  } catch (error) {
-    console.error("Error saving menu:", error);
-    return NextResponse.json({ success: false, error: 'Failed to publish menu' }, { status: 500 });
+    
+    // 2. جلب جميع المطاعم من الأحدث للأقدم
+    const menus = await Menu.find({}).sort({ createdAt: -1 });
+    
+    // 3. إرسالها للصفحة
+    return NextResponse.json({ success: true, menus }, { status: 200 });
+    
+  } catch (error: any) {
+    console.error("Error fetching menus:", error);
+    return NextResponse.json({ success: false, message: 'حدث خطأ أثناء جلب المطاعم' }, { status: 500 });
   }
 }

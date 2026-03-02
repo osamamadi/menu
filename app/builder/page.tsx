@@ -6,19 +6,28 @@ import NavBar from '@/components/landing/NavBar';
 import Footer from '@/components/landing/Footer';
 import { translations } from '@/lib/translations';
 
+import ClassicTemplate from '@/components/templates/ClassicTemplate';
+import AccordionTemplate from '@/components/templates/AccordionTemplate';
+import StoryTemplate from '@/components/templates/StoryTemplate';
+
 type Lang = 'ar' | 'he' | 'en';
 
 export default function BuilderPage() {
   const router = useRouter();
   
   const [lang, setLang] = useState<Lang>('ar');
+  const [direction, setDirection] = useState<'rtl'|'ltr'>('rtl');
   const t = translations[lang];
-  const direction = lang === 'en' ? 'ltr' : 'rtl';
+
+  useEffect(() => {
+    setDirection(lang === 'en' ? 'ltr' : 'rtl');
+  }, [lang]);
 
   const [menuData, setMenuData] = useState({
     restaurantName: '',
     location: '',
     openingDays: '',
+    openingDaysIndices: [] as number[],
     openingHours: '',
     phone: '',
     logo: '',
@@ -33,27 +42,55 @@ export default function BuilderPage() {
   });
   
   const [isPublishing, setIsPublishing] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [credentials, setCredentials] = useState({ email: '', password: '' });
+  
+  const [publishedLink, setPublishedLink] = useState('');
 
   useEffect(() => {
     const draft = localStorage.getItem('menuDraftInfo');
     if (draft) {
-      setMenuData(prev => ({ ...prev, ...JSON.parse(draft) }));
+      const parsedDraft = JSON.parse(draft);
+      // 🚀 الحارس: إذا اسم المطعم غير موجود، اطرد المستخدم للصفحة الرئيسية
+      if (!parsedDraft.restaurantName || parsedDraft.restaurantName.trim() === '') {
+        alert("يجب إدخال اسم المطعم أولاً.");
+        router.push('/');
+        return; // أوقف التنفيذ هنا
+      }
+      setMenuData(prev => ({ ...prev, ...parsedDraft }));
+    } else {
+       // 🚀 الحارس: إذا لم يكن هناك draft (دخل مباشرة للرابط)، اطرده للصفحة الرئيسية
+       alert("يجب البدء من الصفحة الرئيسية.");
+       router.push('/');
     }
-  }, []);
+  }, [router]);
 
-  const handlePublish = async () => {
+  const handlePublishClick = () => setShowAuthModal(true);
+
+  const handleFinalPublishAndRegister = async () => {
+    if (!credentials.email || !credentials.password) {
+      alert("الرجاء إدخال اسم المستخدم وكلمة المرور");
+      return;
+    }
+
     setIsPublishing(true);
     try {
-      const res = await fetch('/api/menus', {
+      const payload = { user: credentials, menuData: menuData };
+      const res = await fetch('/api/menus/publish-and-register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(menuData)
+        body: JSON.stringify(payload)
       });
+      
       const data = await res.json();
       if (data.success) {
-        router.push(`/menus/${data.slug || data.id}`);
+        localStorage.removeItem('menuDraftInfo');
+        const finalSlug = data.slug || data.menuId;
+        setPublishedLink(`${window.location.origin}/menus/${finalSlug}`);
       } else {
-        alert('حدث خطأ أثناء النشر.');
+        alert(data.message || 'حدث خطأ أثناء النشر.');
       }
     } catch (err) {
       console.error(err);
@@ -62,26 +99,80 @@ export default function BuilderPage() {
     setIsPublishing(false);
   };
 
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(publishedLink);
+    alert('تم نسخ الرابط بنجاح!');
+  };
+
   return (
     <main dir={direction} className="flex flex-col min-h-screen bg-[#fdfbf7] font-sans selection:bg-[#d8cbb8]">
       <NavBar t={t} lang={lang} setLang={setLang} />
       
-      <div className="flex-1 w-full max-w-4xl mx-auto p-4 sm:p-8 mt-6">
-        <h1 className="text-3xl font-black text-[#203c25] mb-8 text-center flex items-center justify-center gap-3">
-          <span className="bg-[#f4f1ea] p-2 rounded-xl text-2xl">✨</span>
-          {t.builderTitle}
-        </h1>
-        
-        <BuilderForm 
-          data={menuData} 
-          setData={setMenuData} 
-          onPublish={handlePublish} 
-          isPublishing={isPublishing}
-          t={t} // 🚀 مررنا الترجمة هون!
-        />
+      <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-6 relative">
+        <div className="flex justify-between items-center mb-8 bg-white p-4 rounded-2xl shadow-sm border border-[#eee9df]">
+          <h1 className="text-xl sm:text-2xl font-black text-[#203c25] flex items-center gap-2">
+            <span className="bg-[#f4f1ea] p-2 rounded-xl text-xl">✨</span>
+            {t.builderTitle}
+          </h1>
+          <button onClick={() => setShowPreview(!showPreview)} className="bg-[#203c25] text-white px-6 py-2 rounded-xl font-bold hover:bg-[#152718] transition-all flex items-center gap-2 shadow-md">
+            {showPreview ? "✍️ تعديل البيانات" : "👁️ معاينة حية"}
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8">
+          {showPreview ? (
+            <div className="border-4 border-[#203c25] rounded-[3rem] overflow-hidden shadow-2xl bg-white min-h-[700px] relative animate-fade-in max-w-md mx-auto w-full">
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 bg-black text-white text-[10px] px-4 py-1 rounded-full opacity-50 font-bold uppercase tracking-widest pointer-events-none">Live Preview Mode</div>
+              {menuData.template === 'classic' && <ClassicTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
+              {menuData.template === 'accordion' && <AccordionTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
+              {menuData.template === 'story' && <StoryTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
+            </div>
+          ) : (
+            <div className="max-w-3xl mx-auto w-full animate-fade-in">
+              <BuilderForm data={menuData} setData={setMenuData} onPublish={handlePublishClick} isPublishing={isPublishing} t={t} />
+            </div>
+          )}
+        </div>
       </div>
 
       <Footer t={t} />
+
+      {showAuthModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl animate-fade-in" dir={direction}>
+            {publishedLink ? (
+              <div className="text-center space-y-6">
+                <div className="w-20 h-20 bg-[#203c25] text-white rounded-full flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg">✓</div>
+                <h3 className="text-2xl font-black text-[#203c25]">تم إنشاء المنيو بنجاح!</h3>
+                <p className="text-gray-900 font-bold">المنيو الخاص بك أصبح متاحاً الآن على هذا الرابط:</p>
+                <div className="flex items-center gap-2 bg-[#fdfbf7] p-3 rounded-xl border border-[#203c25]">
+                  <input type="text" readOnly value={publishedLink} className="flex-1 bg-transparent outline-none text-black font-black text-left w-full" dir="ltr" />
+                  <button onClick={copyToClipboard} className="bg-[#f4f1ea] hover:bg-[#d8cbb8] text-[#203c25] p-2 px-4 rounded-lg font-bold transition-colors">نسخ</button>
+                </div>
+                <div className="flex gap-3 mt-6">
+                  <a href={publishedLink} target="_blank" rel="noopener noreferrer" className="flex-1 bg-[#203c25] text-white font-bold py-4 rounded-xl hover:bg-[#152718] transition-colors block text-center">عرض المنيو الجديد</a>
+                  <button onClick={() => { setShowAuthModal(false); router.push('/'); }} className="bg-[#f4f1ea] text-gray-900 font-bold py-4 px-6 rounded-xl hover:bg-[#eee9df] transition-colors">إغلاق</button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <h3 className="text-2xl font-black text-[#203c25] mb-2">خطوة أخيرة! 🚀</h3>
+                <p className="text-gray-900 mb-6 font-bold text-sm">قم بإنشاء حسابك لحفظ المنيو والتمكن من تعديله لاحقاً بأي وقت.</p>
+                <div className="space-y-4">
+                  <input type="text" placeholder="اسم المستخدم أو الإيميل" value={credentials.email} onChange={(e) => setCredentials({...credentials, email: e.target.value})} className="w-full p-4 rounded-xl border border-[#203c25] bg-white focus:ring-2 focus:ring-[#203c25] outline-none text-left text-black font-bold placeholder:text-gray-600 placeholder:font-medium" dir="ltr" />
+                  <input type="password" placeholder="كلمة المرور" value={credentials.password} onChange={(e) => setCredentials({...credentials, password: e.target.value})} className="w-full p-4 rounded-xl border border-[#203c25] bg-white focus:ring-2 focus:ring-[#203c25] outline-none text-left text-black font-bold placeholder:text-gray-600 placeholder:font-medium" dir="ltr" />
+                  <div className="flex gap-3 mt-6">
+                    <button onClick={handleFinalPublishAndRegister} disabled={isPublishing} className="flex-1 bg-[#203c25] text-white font-bold py-4 rounded-xl hover:bg-[#152718] transition-colors disabled:opacity-50">
+                      {isPublishing ? 'جاري الحفظ...' : 'حفظ ونشر المنيو'}
+                    </button>
+                    <button onClick={() => setShowAuthModal(false)} className="bg-[#f4f1ea] text-gray-900 font-bold py-4 px-6 rounded-xl hover:bg-[#eee9df] transition-colors">إلغاء</button>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </main>
   );
 }

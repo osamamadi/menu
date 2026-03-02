@@ -1,73 +1,60 @@
 "use client";
-
 import { useState, useEffect } from 'react';
-import ClassicTemplate from '../../../components/templates/ClassicTemplate';
-import AccordionTemplate from '../../../components/templates/AccordionTemplate';
-import StoryTemplate from '../../../components/templates/StoryTemplate';
+import { useParams } from 'next/navigation'; // استخدام آمن جداً للإصدار 15
+import ClassicTemplate from '@/components/templates/ClassicTemplate';
+import AccordionTemplate from '@/components/templates/AccordionTemplate';
+import StoryTemplate from '@/components/templates/StoryTemplate';
 
-export default function PublicMenuPage({ params }: { params: Promise<{ id: string }> }) {
+export default function MenuViewerPage() {
+  const params = useParams();
+  const id = params?.id as string;
+  
   const [menu, setMenu] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedItem, setSelectedItem] = useState<any | null>(null);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    async function fetchMenu() {
-      const { id } = await params;
+    if (!id) return;
+    const fetchMenu = async () => {
       try {
-        const res = await fetch(`/api/menus/${id}`, { cache: 'no-store' });
+        const res = await fetch(`/api/menus/${id}`);
         const data = await res.json();
         if (data.success) {
-          setMenu(data.data);
+          setMenu(data.menu);
         } else {
-           window.location.href = '/404';
+          setError('هذا المنيو غير موجود أو تم حذفه 😕');
         }
-      } catch (error) {
-        console.error("Error fetching menu:", error);
-      } finally {
-        setLoading(false);
+      } catch (err) {
+        setError('فشل الاتصال بالخادم، يرجى المحاولة لاحقاً');
       }
-    }
+      setLoading(false);
+    };
     fetchMenu();
-  }, [params]);
+  }, [id]);
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center text-xl font-bold text-gray-500 animate-pulse">جاري تحضير المنيو... ⏳</div>;
-  if (!menu) return <div className="min-h-screen flex items-center justify-center text-xl font-bold text-red-500">المنيو غير موجود 😕</div>;
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#fdfbf7] font-black text-2xl text-[#203c25] animate-pulse">
+        جاري تحضير المنيو... 🍽️
+      </div>
+    );
+  }
 
-  const template = menu.template || 'classic';
-  const theme = menu.theme || { primary: '#2563eb', light: '#eff6ff' };
+  if (error || !menu) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#fdfbf7]">
+        <span className="text-6xl mb-4">😕</span>
+        <h1 className="font-black text-2xl text-[#203c25]">{error}</h1>
+      </div>
+    );
+  }
 
   return (
-    <>
-      {/* النافذة المنبثقة للوجبات (مشتركة لكل القوالب) */}
-      {selectedItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-opacity" onClick={() => setSelectedItem(null)}>
-          <div className="bg-white rounded-3xl overflow-hidden w-full max-w-sm shadow-2xl animate-scale-in" onClick={(e) => e.stopPropagation()}>
-            <div className="w-full aspect-square bg-gray-100 relative">
-              <button onClick={() => setSelectedItem(null)} className="absolute top-3 right-3 z-10 bg-white/90 backdrop-blur-md w-8 h-8 flex items-center justify-center rounded-full text-black hover:bg-gray-200 transition-colors shadow-sm font-bold text-sm">✕</button>
-              {selectedItem.image ? (
-                <img src={selectedItem.image} alt={selectedItem.name} className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-gray-300"><span className="text-5xl mb-2">🍽️</span></div>
-              )}
-            </div>
-            <div className="p-5">
-              <div className="flex justify-between items-start mb-3">
-                <h3 className="text-xl font-bold text-gray-900 leading-tight">{selectedItem.name}</h3>
-                <div className="px-3 py-1 rounded-lg font-bold text-lg shrink-0 border" style={{ backgroundColor: theme.light, color: theme.primary, borderColor: theme.primary }}>
-                  ₪{selectedItem.price}
-                </div>
-              </div>
-              <p className="text-gray-600 text-sm leading-relaxed mb-6">{selectedItem.description || "لا يوجد تفاصيل إضافية."}</p>
-              <button onClick={() => setSelectedItem(null)} className="w-full bg-white border-2 hover:bg-gray-50 font-bold py-3 rounded-xl transition-all active:scale-95 text-sm" style={{ borderColor: theme.primary, color: theme.primary }}>إغلاق</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* الريندر الديناميكي للقوالب */}
-      {template === 'classic' && <ClassicTemplate menu={menu} theme={theme} setSelectedItem={setSelectedItem} />}
-      {template === 'accordion' && <AccordionTemplate menu={menu} theme={theme} setSelectedItem={setSelectedItem} />}
-      {template === 'story' && <StoryTemplate menu={menu} theme={theme} setSelectedItem={setSelectedItem} />}
-    </>
+    <main className="min-h-screen bg-[#fdfbf7] font-sans selection:bg-[#d8cbb8]">
+      {/* عرض القالب بناءً على اختيار صاحب المطعم */}
+      {menu.template === 'classic' && <ClassicTemplate menu={menu} theme={menu.theme} setSelectedItem={() => {}} />}
+      {menu.template === 'accordion' && <AccordionTemplate menu={menu} theme={menu.theme} setSelectedItem={() => {}} />}
+      {menu.template === 'story' && <StoryTemplate menu={menu} theme={menu.theme} setSelectedItem={() => {}} />}
+    </main>
   );
 }

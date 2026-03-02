@@ -39,10 +39,19 @@ export default function LandingPage() {
   };
 
   const handleContinue = () => {
-    if (!info.restaurantName) {
+    // 1. فحص اسم المطعم
+    if (!info.restaurantName || info.restaurantName.trim() === '') {
       alert(t.alertName);
       return;
     }
+    
+    // 2. 🚀 فحص رقم الهاتف (الإجباري الجديد)
+    if (!info.phone || info.phone.trim() === '') {
+      alert(t.alertPhone || "الرجاء إدخال رقم الهاتف للبدء!"); // حطينا fallback بالعربي احتياط
+      return;
+    }
+
+    // إذا كل شيء تمام، احفظ وانتقل
     localStorage.setItem('menuDraftInfo', JSON.stringify(info));
     router.push('/builder');
   };

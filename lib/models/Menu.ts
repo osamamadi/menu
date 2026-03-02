@@ -1,29 +1,37 @@
 import mongoose from 'mongoose';
 
 const MenuSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true
+  },
+  // 🚀 هون ضفنا الـ slug عشان Mongoose يتعرف عليه وما يمسحه
+  slug: {
+    type: String,
+    unique: true
+  },
   restaurantName: { type: String, required: true },
-  slug: { type: String, unique: true },
-  logo: String,
   location: String,
   openingDays: String,
   openingHours: String,
   phone: String,
-  template: { type: String, default: 'classic' },
-  // 🚀 التعديل الجذري: تعريف الألوان صراحة عشان المونجو يحفظهم
+  logo: String,
+  template: String,
   theme: {
-    primary: { type: String, default: '#2563eb' },
-    light: { type: String, default: '#eff6ff' }
+    primary: String,
+    light: String
   },
   categories: [{
     title: String,
     items: [{
       name: String,
-      price: Number,
+      price: String,
       description: String,
-      image: String,
-      tags: [String]
+      image: String
     }]
-  }]
-}, { timestamps: true });
+  }],
+  createdAt: { type: Date, default: Date.now }
+});
 
 export default mongoose.models.Menu || mongoose.model('Menu', MenuSchema);

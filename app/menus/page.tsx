@@ -1,116 +1,68 @@
+"use client";
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import dbConnect from '../../lib/db';
-import Menu from '../../lib/models/Menu';
+import NavBar from '@/components/landing/NavBar';
+import Footer from '@/components/landing/Footer';
+import { translations } from '@/lib/translations';
 
-// 🚀 هذا السطر بيمنع الكاش وبيخلي الصفحة دايماً تجيب أحدث المطاعم
-export const dynamic = 'force-dynamic';
+type Lang = 'ar' | 'he' | 'en';
 
-export default async function AllMenusPage() {
-  await dbConnect();
+export default function AllMenusPage() {
+  const [lang, setLang] = useState<Lang>('ar');
+  const t = translations[lang];
+  const direction = lang === 'en' ? 'ltr' : 'rtl';
   
-  // بنجيب كل المنيوهات من الداتابيس ونرتبهم من الأحدث للأقدم
-  const menusDoc = await Menu.find({}).sort({ createdAt: -1 }).lean();
-  const menus = JSON.parse(JSON.stringify(menusDoc));
+  const [menus, setMenus] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchMenus = async () => {
+      try {
+        const res = await fetch('/api/menus');
+        const data = await res.json();
+        if (data.success) {
+          setMenus(data.menus || []);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+      setLoading(false);
+    };
+    fetchMenus();
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] text-gray-900 py-12 px-4 sm:px-6 font-sans selection:bg-blue-100" dir="rtl">
-      <div className="max-w-6xl mx-auto">
+    <main dir={direction} className="flex flex-col min-h-screen bg-[#fdfbf7] font-sans selection:bg-[#d8cbb8]">
+      <NavBar t={t} lang={lang} setLang={setLang} />
+      
+      <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-6">
+        <h1 className="text-3xl sm:text-4xl font-black text-[#203c25] mb-8 text-center">
+          🍽️ {t.navMenus}
+        </h1>
         
-        {/* ترويسة الصفحة */}
-        <header className="mb-12 text-center">
-          <h1 className="text-4xl sm:text-5xl font-black text-[#0f172a] mb-4 tracking-tight drop-shadow-sm">
-            المطاعم المشتركة 📋
-          </h1>
-          <p className="text-gray-500 text-lg font-medium">
-            جميع القوائم الرقمية التي تم إنشاؤها عبر منصتك
-          </p>
-        </header>
-
-        {/* حالة إذا ما كان في ولا مطعم لسا */}
-        {menus.length === 0 ? (
-          <div className="bg-white p-12 rounded-[3rem] text-center shadow-sm border border-gray-100 max-w-lg mx-auto">
-            <span className="text-7xl mb-6 block drop-shadow-md">📭</span>
-            <h2 className="text-2xl font-black text-gray-800 mb-3">لا يوجد أي منيو بعد!</h2>
-            <p className="text-gray-500 mb-8 font-medium">ابدأ بإنشاء أول منيو رقمي لمطعمك الآن.</p>
-            <Link href="/" className="bg-blue-600 text-white font-bold py-4 px-10 rounded-2xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
-              إنشاء منيو جديد 🚀
-            </Link>
-          </div>
+        {loading ? (
+          <div className="text-center font-bold text-xl mt-20 animate-pulse">جاري تحميل المطاعم... ⏳</div>
+        ) : menus.length === 0 ? (
+          <div className="text-center font-bold text-xl mt-20 text-gray-500">لا يوجد مطاعم مشتركة حتى الآن. كن الأول! 🚀</div>
         ) : (
-          /* شبكة الكروت (Grid) لعرض المطاعم */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {menus.map((menu: any) => {
-              // بنحسب عدد الوجبات الإجمالي لكل مطعم
-              const totalItems = menu.categories?.reduce((acc: number, cat: any) => acc + (cat.items?.length || 0), 0) || 0;
-              const menuLink = `/menus/${menu.slug || menu._id}`;
-
-              return (
-                <Link 
-                  href={menuLink} 
-                  key={menu._id} 
-                  target="_blank" // يفتح بصفحة جديدة عشان ما تضيع لوحة التحكم
-                  className="bg-white rounded-[2.5rem] p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group flex flex-col items-center text-center relative overflow-hidden"
-                >
-                  
-                  {/* اللوجو */}
-                  <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-gray-50 shadow-sm mb-5 bg-white flex items-center justify-center shrink-0 z-10">
-                    {menu.logo ? (
-                      <img src={menu.logo} alt={menu.restaurantName} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                    ) : (
-                      <span className="text-4xl opacity-50">🍽️</span>
-                    )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {menus.map((menu: any) => (
+              <Link key={menu._id} href={`/menus/${menu.slug || menu._id}`}>
+                <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#eee9df] hover:shadow-md hover:border-[#203c25] transition-all cursor-pointer group">
+                  <div className="w-16 h-16 rounded-2xl bg-gray-100 mb-4 overflow-hidden border border-gray-200">
+                    {menu.logo ? <img src={menu.logo} alt="logo" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-2xl">🏪</div>}
                   </div>
-
-                  {/* معلومات المطعم */}
-                  <h2 className="text-2xl font-black text-gray-900 mb-2 line-clamp-1 w-full px-2">
-                    {menu.restaurantName}
-                  </h2>
-                  
-                  {/* الموقع إذا توفر */}
-                  <div className="h-6 mb-4">
-                    {menu.location ? (
-                      <p className="text-gray-500 text-sm font-bold flex items-center justify-center gap-1.5">
-                        <span className="text-red-400 text-base">📍</span> <span className="line-clamp-1">{menu.location}</span>
-                      </p>
-                    ) : (
-                      <span className="text-transparent">-</span> // عشان نحافظ على ترتيب الكروت حتى لو ما في موقع
-                    )}
-                  </div>
-
-                  {/* إحصائيات المنيو (شريط تحت) */}
-                  <div className="w-full flex justify-between items-center bg-[#f8f9fa] p-3.5 rounded-2xl mt-auto border border-gray-100/50">
-                    <div className="flex flex-col flex-1">
-                      <span className="text-[11px] text-gray-400 font-bold mb-0.5">الأقسام</span>
-                      <span className="font-black text-gray-800 text-lg leading-none">{menu.categories?.length || 0}</span>
-                    </div>
-                    <div className="h-8 w-[2px] bg-gray-200 rounded-full mx-2"></div>
-                    <div className="flex flex-col flex-1">
-                      <span className="text-[11px] text-gray-400 font-bold mb-0.5">الوجبات</span>
-                      <span className="font-black text-gray-800 text-lg leading-none">{totalItems}</span>
-                    </div>
-                  </div>
-
-                  {/* زر عرض المنيو */}
-                  <div className="w-full mt-4 bg-blue-50 text-blue-600 font-black py-3 rounded-2xl group-hover:bg-blue-600 group-hover:text-white transition-colors text-sm">
-                    عرض المنيو 👀
-                  </div>
-
-                </Link>
-              );
-            })}
+                  <h2 className="text-xl font-black text-gray-900 group-hover:text-[#203c25] transition-colors">{menu.restaurantName}</h2>
+                  {menu.location && <p className="text-gray-500 text-sm mt-1 font-medium">📍 {menu.location}</p>}
+                </div>
+              </Link>
+            ))}
           </div>
         )}
-        
-        {/* زر إضافة مطعم جديد بالأسفل */}
-        {menus.length > 0 && (
-          <div className="mt-16 text-center">
-            <Link href="/" className="inline-flex items-center justify-center gap-3 bg-[#0f172a] text-white font-bold py-4 px-10 rounded-[2rem] hover:bg-gray-800 transition-transform hover:scale-105 shadow-xl shadow-black/10 active:scale-95">
-              <span className="text-2xl leading-none mb-1">+</span> مطعم جديد
-            </Link>
-          </div>
-        )}
-        
       </div>
-    </div>
+
+      <Footer t={t} />
+    </main>
   );
 }
