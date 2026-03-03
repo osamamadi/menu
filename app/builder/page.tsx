@@ -53,15 +53,13 @@ export default function BuilderPage() {
     const draft = localStorage.getItem('menuDraftInfo');
     if (draft) {
       const parsedDraft = JSON.parse(draft);
-      // 🚀 الحارس: إذا اسم المطعم غير موجود، اطرد المستخدم للصفحة الرئيسية
       if (!parsedDraft.restaurantName || parsedDraft.restaurantName.trim() === '') {
         alert("يجب إدخال اسم المطعم أولاً.");
         router.push('/');
-        return; // أوقف التنفيذ هنا
+        return; 
       }
       setMenuData(prev => ({ ...prev, ...parsedDraft }));
     } else {
-       // 🚀 الحارس: إذا لم يكن هناك draft (دخل مباشرة للرابط)، اطرده للصفحة الرئيسية
        alert("يجب البدء من الصفحة الرئيسية.");
        router.push('/');
     }
@@ -69,34 +67,54 @@ export default function BuilderPage() {
 
   const handlePublishClick = () => setShowAuthModal(true);
 
-  const handleFinalPublishAndRegister = async () => {
+  // 🚀 دالة الدفع الحديثة: تحفظ البيانات محلياً وتوجه لرابط سترايب المباشر
+  const handleGoToPayment = async () => {
     if (!credentials.email || !credentials.password) {
       alert("الرجاء إدخال اسم المستخدم وكلمة المرور");
       return;
     }
 
-    setIsPublishing(true);
+    setIsPublishing(true); // جاري التحميل...
+    
     try {
-      const payload = { user: credentials, menuData: menuData };
-      const res = await fetch('/api/menus/publish-and-register', {
+      // أ. حفظ كل بيانات المنيو مع حساب المستخدم مؤقتاً عشان ما تضيع
+      localStorage.setItem('pendingMenuData', JSON.stringify({ 
+        menuData, 
+        credentials 
+      }));
+
+      // ب. تجهيز فاتورة سترايب من السيرفر تبعنا (الـ API)
+      const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          restaurantName: menuData.restaurantName || 'مطعم جديد',
+          phone: menuData.phone || '',
+        }),
       });
-      
-      const data = await res.json();
-      if (data.success) {
-        localStorage.removeItem('menuDraftInfo');
-        const finalSlug = data.slug || data.menuId;
-        setPublishedLink(`${window.location.origin}/menus/${finalSlug}`);
-      } else {
-        alert(data.message || 'حدث خطأ أثناء النشر.');
+
+      // 🚀 جلب الرابط المباشر من السيرفر
+      const { url, error } = await response.json();
+
+      if (error) {
+        alert("حدث خطأ في تجهيز الدفع: " + error);
+        setIsPublishing(false);
+        return;
       }
+
+      // ج. التوجيه الفعلي لصفحة سترايب عبر المتصفح
+      if (url) {
+        window.location.href = url; // ✈️ طيران لصفحة الدفع
+      } else {
+        alert("حدث خطأ غير متوقع، لم نتمكن من جلب رابط الدفع.");
+        setIsPublishing(false);
+      }
+
     } catch (err) {
       console.error(err);
-      alert('فشل الاتصال بالخادم.');
+      alert('فشل الاتصال بخادم الدفع.');
+      setIsPublishing(false);
     }
-    setIsPublishing(false);
   };
 
   const copyToClipboard = () => {
@@ -156,14 +174,14 @@ export default function BuilderPage() {
               </div>
             ) : (
               <>
-                <h3 className="text-2xl font-black text-[#203c25] mb-2">خطوة أخيرة! 🚀</h3>
-                <p className="text-gray-900 mb-6 font-bold text-sm">قم بإنشاء حسابك لحفظ المنيو والتمكن من تعديله لاحقاً بأي وقت.</p>
+                <h3 className="text-2xl font-black text-[#203c25] mb-2">تجهيز حسابك 🔒</h3>
+                <p className="text-gray-900 mb-6 font-bold text-sm">أدخل بريداً إلكترونياً وكلمة مرور لحفظ المنيو، ثم سننتقل للدفع الآمن لتفعيل الاشتراك.</p>
                 <div className="space-y-4">
-                  <input type="text" placeholder="اسم المستخدم أو الإيميل" value={credentials.email} onChange={(e) => setCredentials({...credentials, email: e.target.value})} className="w-full p-4 rounded-xl border border-[#203c25] bg-white focus:ring-2 focus:ring-[#203c25] outline-none text-left text-black font-bold placeholder:text-gray-600 placeholder:font-medium" dir="ltr" />
+                  <input type="text" placeholder="البريد الإلكتروني" value={credentials.email} onChange={(e) => setCredentials({...credentials, email: e.target.value})} className="w-full p-4 rounded-xl border border-[#203c25] bg-white focus:ring-2 focus:ring-[#203c25] outline-none text-left text-black font-bold placeholder:text-gray-600 placeholder:font-medium" dir="ltr" />
                   <input type="password" placeholder="كلمة المرور" value={credentials.password} onChange={(e) => setCredentials({...credentials, password: e.target.value})} className="w-full p-4 rounded-xl border border-[#203c25] bg-white focus:ring-2 focus:ring-[#203c25] outline-none text-left text-black font-bold placeholder:text-gray-600 placeholder:font-medium" dir="ltr" />
                   <div className="flex gap-3 mt-6">
-                    <button onClick={handleFinalPublishAndRegister} disabled={isPublishing} className="flex-1 bg-[#203c25] text-white font-bold py-4 rounded-xl hover:bg-[#152718] transition-colors disabled:opacity-50">
-                      {isPublishing ? 'جاري الحفظ...' : 'حفظ ونشر المنيو'}
+                    <button onClick={handleGoToPayment} disabled={isPublishing} className="flex-1 bg-[#203c25] text-white font-bold py-4 rounded-xl hover:bg-[#152718] transition-colors disabled:opacity-50 flex justify-center items-center gap-2">
+                      {isPublishing ? 'جاري التحويل...' : 'الانتقال للدفع (49.90 ₪)'} 💳
                     </button>
                     <button onClick={() => setShowAuthModal(false)} className="bg-[#f4f1ea] text-gray-900 font-bold py-4 px-6 rounded-xl hover:bg-[#eee9df] transition-colors">إلغاء</button>
                   </div>

@@ -59,8 +59,8 @@ export function FloatingFoodHero({
 }: FloatingFoodHeroProps) {
   return (
     <section
-      // 🚀 السحر هون: غيرنا الخلفية لـ bg-[#fdfbf7] عشان تندمج مع الأتار (الموقع) بالكامل
-      className={`relative w-full min-h-[60vh] lg:min-h-[80vh] flex items-center justify-center overflow-hidden bg-[#fdfbf7] py-20 md:py-32 ${className || ''}`}
+      // 🚀 زدنا الطول عالموبايل (min-h-[85vh]) وعملنا مساحة سفلية ضخمة (pb-48) عشان الصور تسبح فيها براحتها بدون ما تخبط بالنص
+      className={`relative w-full min-h-[85vh] md:min-h-[80vh] flex items-center justify-center overflow-hidden bg-[#fdfbf7] pt-10 pb-48 md:py-32 ${className || ''}`}
     >
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Swirls />

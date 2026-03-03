@@ -27,7 +27,7 @@ const floatingImages = [
     className: "w-32 h-32 md:w-56 md:h-56 bottom-[10%] md:bottom-[15%] rtl:left-[-5%] ltr:right-[-5%] md:rtl:left-[15%] md:ltr:right-[15%] animate-float opacity-80 drop-shadow-2xl",
   },
   {
-    src: "/hero/hot.png",
+    src: "/hero/icecream.png",
     alt: "Hot Food",
     className: "w-16 h-16 md:w-32 md:h-32 top-[15%] md:top-[20%] rtl:left-[5%] ltr:right-[5%] md:rtl:left-[25%] md:ltr:right-[25%] animate-float-fast opacity-90 drop-shadow-xl",
   },
