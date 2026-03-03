@@ -57,3 +57,22 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+/* إعدادات الحركات (Animations) الخاصة بالـ Hero Section */
+@theme {
+  /* تعريف أسماء الحركات وسرعتها */
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-fast: float 4s ease-in-out infinite;
+  --animate-float-reverse: float-reverse 7s ease-in-out infinite;
+
+  /* تعريف تفاصيل الحركة (الطلوع والنزول) */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes float-reverse {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(20px); }
+  }
+}

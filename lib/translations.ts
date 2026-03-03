@@ -1,5 +1,7 @@
 export const translations = {
   ar: {
+    heroTitle: "اصنع منيو مطعمك بدقائق",
+    heroDesc: "منصة احترافية تتيح لك بناء قائمة طعام رقمية لمطعمك بكل سهولة وبدون أي خبرة برمجية.",
     daysFull: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
     daysShort: ['أح', 'إث', 'ثل', 'أر', 'خم', 'جم', 'سب'],
     fromText: 'من',
@@ -57,6 +59,8 @@ export const translations = {
     loginLoading: "جاري التحقق..."
   },
   he: {
+    heroTitle: "צור תפריט למסעדה שלך בדקות",
+    heroDesc: "פלטפורמה מקצועית המאפשרת לך לבנות תפריט דיגיטלי למסעדה שלך בקלות וללא כל ניסיון בתכנות.",
     daysFull: ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'],
     daysShort: ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'],
     fromText: 'מ-',
@@ -114,6 +118,8 @@ export const translations = {
     loginLoading: "מאמת..."
   },
   en: {
+    heroTitle: "Create Your Restaurant Menu in Minutes",
+    heroDesc: "A professional platform that allows you to build a digital food menu for your restaurant easily and without any programming experience.",
     daysFull: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     daysShort: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
     fromText: 'From',
