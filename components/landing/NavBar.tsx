@@ -25,9 +25,13 @@ export default function NavBar({ t, lang, setLang, scrollToForm }: any) {
   return (
     <nav className="w-full max-w-6xl mx-auto flex justify-between items-center py-5 px-6 sm:px-12 border-b border-[#eee9df] relative z-50 bg-[#fdfbf7]">
       
-      {/* اللوجو (موجود في الموبايل والكمبيوتر) */}
-      <Link href="/" className="font-black text-2xl tracking-tighter text-[#203c25] flex items-center gap-2 z-50">
-        <span className="text-3xl">🍽️</span> MenuBuilder
+      {/* 🚀 اللوجو (موجود في الموبايل والكمبيوتر): تم استبدال النص بصورة اللوجو الخاص بك */}
+      <Link href="/" className="flex items-center z-50 hover:scale-105 transition-transform duration-300">
+        <img 
+          src="/logo.png" 
+          alt="MenuBuilder Logo" 
+          className="h-10 md:h-12 w-auto object-contain drop-shadow-sm" 
+        />
       </Link>
       
       {/* 💻 واجهة الكمبيوتر (Desktop View) */}
@@ -75,7 +79,7 @@ export default function NavBar({ t, lang, setLang, scrollToForm }: any) {
           className="text-[#203c25] focus:outline-none p-2"
           aria-label="Toggle Menu"
         >
-          {/* 🚀 أيقونة الهمبرجر الذكية اللي بتتحول لـ X */}
+          {/* أيقونة الهمبرجر الذكية اللي بتتحول لـ X */}
           <div className="w-6 h-5 flex flex-col justify-between relative">
             <span className={`w-full h-1 bg-current rounded-full transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
             <span className={`w-full h-1 bg-current rounded-full transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
@@ -92,7 +96,7 @@ export default function NavBar({ t, lang, setLang, scrollToForm }: any) {
       >
         <div className="flex flex-col items-center gap-5 font-bold text-gray-800 px-6">
           
-          {/* 🌐 خيارات اللغة للموبايل (بتصميم أزرار جنب بعض) */}
+          {/* 🌐 خيارات اللغة للموبايل */}
           <div className="flex gap-2 bg-[#fdfbf7] p-1.5 rounded-full border border-[#eee9df] mb-2" dir="ltr">
             {languages.map(l => (
               <button 

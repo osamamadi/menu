@@ -7,6 +7,7 @@ import { translations } from '../lib/translations';
 
 import NavBar from '../components/landing/NavBar';
 import { FloatingFoodHero } from '../components/landing/FloatingFoodHero'; 
+import HowItWorks from '../components/landing/HowItWorks'; // 🚀 استيراد مكون كيف يعمل
 import RestaurantForm from '../components/landing/RestaurantForm';
 import Footer from '../components/landing/Footer';
 
@@ -137,7 +138,11 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <div className="relative z-30 w-full mt-12 md:-mt-20">
+      {/* 🚀 قسم "كيف يعمل" المحدث */}
+      <HowItWorks t={t} direction={direction as any} />
+
+      {/* 🚀 إزالة margin السالب لضمان عدم التداخل مع قسم "كيف يعمل" */}
+      <div className="relative z-30 w-full py-12 md:py-20">
         <RestaurantForm 
           t={t}
           info={info} 

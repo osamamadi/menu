@@ -2,8 +2,8 @@ import './globals.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Menu Maker | اصنع منيو مطعمك بثواني',
-  description: 'قم بإنشاء ونشر منيو رقمي احترافي لمطعمك بسهولة وسرعة.',
+  title: 'Dyneo | Your menu, your way',
+  description: 'Create, customize, and publish a smart digital menu for your restaurant in minutes.',
 };
 
 export default function RootLayout({
