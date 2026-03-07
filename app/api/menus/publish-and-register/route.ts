@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       password: hashedPassword
     });
 
-    // 🚀 الحل هون: توليد Slug فريد مستحيل يتكرر (لتجنب خطأ E11000)
+    // توليد Slug فريد مستحيل يتكرر (لتجنب خطأ E11000)
     // رح نوخذ اسم المطعم، نشيل الفراغات، ونضيف عليه رقم عشوائي
     const safeName = menuData.restaurantName ? menuData.restaurantName.trim().replace(/\s+/g, '-') : 'menu';
     const uniqueSlug = `${encodeURIComponent(safeName)}-${Math.floor(10000 + Math.random() * 90000)}`;
@@ -48,7 +48,8 @@ export async function POST(req: Request) {
     const newMenu = await Menu.create({
       ...menuData,
       userId: newUser._id, // 🔗 ربطنا المنيو بصاحبه
-      slug: uniqueSlug     // 🔗 ضفنا السلاج عشان الداتابيس ترضى تحفظ
+      slug: uniqueSlug,    // 🔗 ضفنا السلاج عشان الداتابيس ترضى تحفظ
+      isPublic: menuData.isPublic || false // 🚀 حفظ حالة الموافقة عند الإنشاء
     });
 
     // 7. إرجاع رسالة نجاح مع الـ ID تبع المنيو عشان نحول المستخدم لصفحته

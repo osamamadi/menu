@@ -6,10 +6,11 @@ import { FastAverageColor } from 'fast-average-color';
 import { translations } from '../lib/translations';
 
 import NavBar from '../components/landing/NavBar';
-import { FloatingFoodHero } from '../components/landing/FloatingFoodHero'; 
-import HowItWorks from '../components/landing/HowItWorks'; // 🚀 استيراد مكون كيف يعمل
+import HeroSection from '../components/landing/HeroSection';
+import HowItWorks from '../components/landing/HowItWorks'; 
 import RestaurantForm from '../components/landing/RestaurantForm';
 import Footer from '../components/landing/Footer';
+import TrustFaqContactSection from '../components/landing/TrustFaqContactSection';
 
 type Lang = 'ar' | 'he' | 'en';
 
@@ -17,22 +18,22 @@ const floatingImages = [
   {
     src: "/hero/burger.png", 
     alt: "Burger",
-    className: "w-24 h-24 md:w-48 md:h-48 top-[5%] md:top-[10%] rtl:right-[2%] ltr:left-[2%] md:rtl:right-[15%] md:ltr:left-[15%] animate-float-slow opacity-90 drop-shadow-2xl",
+    className: "w-24 h-24 md:w-48 md:h-48 top-[5%] rtl:right-[2%] ltr:left-[2%] md:rtl:right-[10%] md:ltr:left-[10%] animate-float-slow opacity-80 drop-shadow-2xl",
   },
   {
     src: "/hero/pizza.png",
     alt: "Pizza",
-    className: "w-32 h-32 md:w-56 md:h-56 bottom-[10%] md:bottom-[15%] rtl:left-[-5%] ltr:right-[-5%] md:rtl:left-[15%] md:ltr:right-[15%] animate-float opacity-80 drop-shadow-2xl",
+    className: "w-32 h-32 md:w-56 md:h-56 bottom-[5%] rtl:left-[-5%] ltr:right-[-5%] md:rtl:left-[8%] md:ltr:right-[8%] animate-float opacity-70 drop-shadow-2xl",
   },
   {
     src: "/hero/icecream.png",
     alt: "Ice Cream",
-    className: "w-16 h-16 md:w-32 md:h-32 top-[15%] md:top-[20%] rtl:left-[5%] ltr:right-[5%] md:rtl:left-[25%] md:ltr:right-[25%] animate-float-fast opacity-90 drop-shadow-xl",
+    className: "w-16 h-16 md:w-32 md:h-32 top-[40%] rtl:left-[5%] ltr:right-[5%] md:rtl:left-[18%] md:ltr:right-[18%] animate-float-fast opacity-85 drop-shadow-xl",
   },
   {
     src: "/hero/salad.png",
     alt: "Salad",
-    className: "w-24 h-24 md:w-36 md:h-36 bottom-[5%] md:bottom-[25%] rtl:right-[2%] ltr:left-[2%] md:rtl:right-[20%] md:ltr:left-[20%] animate-float-reverse opacity-85 drop-shadow-xl",
+    className: "w-24 h-24 md:w-40 md:h-40 bottom-[25%] rtl:right-[5%] ltr:left-[5%] md:rtl:right-[15%] md:ltr:left-[15%] animate-float-reverse opacity-80 drop-shadow-xl",
   }
 ];
 
@@ -40,7 +41,6 @@ export default function LandingPage() {
   const router = useRouter();
   const formRef = useRef<HTMLDivElement>(null);
 
-  // 🌍 إدارة اللغة مع الحفظ في localStorage
   const [lang, setLang] = useState<Lang>('ar');
 
   useEffect(() => {
@@ -65,7 +65,8 @@ export default function LandingPage() {
     phone: '',
     logo: '',
     template: 'classic',
-    theme: { primary: '#203c25', light: '#f4f1ea' } 
+    theme: { primary: '#203c25', light: '#f4f1ea' },
+    isPublic: false
   });
 
   const scrollToForm = () => {
@@ -81,7 +82,7 @@ export default function LandingPage() {
       alert(t.alertPhone || "الرجاء إدخال رقم الهاتف للبدء!"); 
       return;
     }
-    localStorage.setItem('menuDraftInfo', JSON.stringify(info));
+    sessionStorage.setItem('menuDraftInfo', JSON.stringify(info));
     router.push('/builder');
   };
 
@@ -89,11 +90,15 @@ export default function LandingPage() {
     const file = e.target.files[0];
     if (!file) return;
     setUploadingLogo(true);
+
     try {
       const fac = new FastAverageColor();
       const objectUrl = URL.createObjectURL(file);
       const color = await fac.getColorAsync(objectUrl);
-      setInfo((prev) => ({ ...prev, theme: { primary: color.hex, light: color.hex + '26' } }));
+      setInfo((prev) => ({
+        ...prev,
+        theme: { primary: color.hex, light: color.hex + '26' }
+      }));
     } catch (err) {
       console.error("Color extraction failed", err);
     }
@@ -105,7 +110,8 @@ export default function LandingPage() {
     try {
       const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
       const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
-        method: "POST", body: formData,
+        method: "POST",
+        body: formData,
       });
       const uploadedData = await res.json();
       if (uploadedData.secure_url) {
@@ -114,45 +120,43 @@ export default function LandingPage() {
     } catch (err) {
       console.error("Upload failed", err);
     }
+
     setUploadingLogo(false);
   };
 
   return (
-    <main dir={direction} className="flex flex-col items-center justify-between min-h-screen text-center bg-[#fdfbf7] overflow-x-hidden font-sans selection:bg-[#d8cbb8]">
+    <main
+      dir={direction}
+      className="flex flex-col items-center justify-between min-h-screen text-center bg-[#fdfbf7] overflow-x-hidden font-sans selection:bg-[#d8cbb8]"
+    >
       <NavBar t={t} lang={lang} setLang={handleLangChange} scrollToForm={scrollToForm} />
-      
-      <div className="relative w-full">
-        <FloatingFoodHero 
-          title={t.heroTitle || t.formTitle || "اصنع منيو مطعمك بدقائق"} 
-          description={t.heroDesc || "منصة احترافية تتيح لك بناء قائمة طعام رقمية لمطعمك بكل سهولة وبدون أي خبرة برمجية."} 
-          images={floatingImages} 
-        />
-        
-        <div className="absolute bottom-20 md:bottom-10 left-1/2 -translate-x-1/2 z-30">
-          <button 
-            onClick={scrollToForm}
-            className="bg-[#203c25] hover:bg-[#152718] text-[#fdfbf7] font-black py-4 px-10 rounded-full text-lg shadow-2xl transition-transform hover:scale-105 active:scale-95 animate-bounce flex items-center gap-2 border-4 border-white"
-          >
-            {t.navStart || "ابدأ الآن"} ↓
-          </button>
+
+      <HeroSection t={t} scrollToForm={scrollToForm} />
+
+      <HowItWorks t={t} direction={direction as any} />
+
+      <TrustFaqContactSection lang={lang} direction={direction} />
+
+      <div className="relative z-30 w-full py-16 md:py-32 overflow-hidden bg-[#fdfbf7]">
+        <div className="absolute inset-0 pointer-events-none max-w-[1400px] mx-auto overflow-hidden z-0">
+          {floatingImages.map((img, i) => (
+            <img key={i} src={img.src} alt={img.alt} className={`absolute ${img.className}`} />
+          ))}
+        </div>
+
+        <div className="relative z-10">
+          <RestaurantForm 
+            t={t}
+            info={info} 
+            setInfo={setInfo} 
+            handleLogoUpload={handleLogoUpload} 
+            uploadingLogo={uploadingLogo} 
+            handleContinue={handleContinue} 
+            formRef={formRef} 
+          />
         </div>
       </div>
 
-      {/* 🚀 قسم "كيف يعمل" المحدث */}
-      <HowItWorks t={t} direction={direction as any} />
-
-      {/* 🚀 إزالة margin السالب لضمان عدم التداخل مع قسم "كيف يعمل" */}
-      <div className="relative z-30 w-full py-12 md:py-20">
-        <RestaurantForm 
-          t={t}
-          info={info} 
-          setInfo={setInfo} 
-          handleLogoUpload={handleLogoUpload} 
-          uploadingLogo={uploadingLogo} 
-          handleContinue={handleContinue} 
-          formRef={formRef} 
-        />
-      </div>
       <Footer t={t} />
     </main>
   );

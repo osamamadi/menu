@@ -1,5 +1,44 @@
 export const translations = {
   ar: {
+    trustSection: {
+      title: "ابدأ بثقة",
+      subtitle: "كل ما تحتاجه لإطلاق منيو مطعمك بسهولة: اشتراك مرن، دعم سريع، ودفع آمن.",
+      faqTitle: "أسئلة سريعة",
+      faqSubtitle: "إجابات مختصرة وواضحة على أهم الأسئلة.",
+      supportNote: "هل ما زال هناك شيء غير واضح؟ أرسل لنا رسالة عبر واتساب وسنكون سعداء بمساعدتك.",
+      cards: {
+        cancelAnytime: {
+          title: "إلغاء في أي وقت",
+          desc: "اشتراك شهري مرن يمكنك إيقافه متى شئت.",
+        },
+        whatsappSupport: {
+          title: "دعم عبر واتساب",
+          desc: "نرد على جميع الاستفسارات خلال 12 ساعة كحد أقصى.",
+        },
+        usedByRestaurants: {
+          title: "مصمم للمطاعم",
+          desc: "مناسب للمطاعم التي تريد منيو رقمي بسيط وسهل الإدارة.",
+        },
+        securePayment: {
+          title: "دفع آمن",
+          desc: "وسائل دفع آمنة وموثوقة لاشتراك واضح ومريح.",
+        },
+      },
+      faq: {
+        stopSubscription: {
+          q: "ماذا يحدث إذا أوقفت الاشتراك؟",
+          a: "سيتوقف نشر المنيو للعامة، ويمكنك العودة لاحقاً وتجديد الاشتراك ومتابعة التعديل.",
+        },
+        exportPdf: {
+          q: "هل يمكنني تصدير المنيو إلى PDF؟",
+          a: "نعم، يمكن توفير نسخة PDF للطباعة أو للاستخدام عند عدم توفر الإنترنت.",
+        },
+        editAfterPublishing: {
+          q: "هل يمكنني التعديل بعد النشر؟",
+          a: "نعم، يمكنك تعديل الأقسام والوجبات والأسعار ثم إعادة نشر النسخة الأحدث.",
+        },
+      },
+    },
     howItWorksTitle: "كيف تصنع منيو مطعمك؟",
     step1Title: "التصميم الأساسي",
     step1Desc: "أدخل تفاصيل مطعمك الأساسية، اختر الألوان المناسبة لهويتك، وارفع شعارك الخاص.",
@@ -8,7 +47,7 @@ export const translations = {
     step3Title: "إنشاء حسابك",
     step3Desc: "قم بإنشاء حسابك الخاص بخطوة واحدة لتتمكن من حفظ عملك وتعديل المنيو في أي وقت مستقبلاً.",
     step4Title: "الدفع والنشر",
-    step4Desc: "اشتراك شهري بسيط (49.90 ₪ فقط) لتحصل فوراً على الرابط المباشر ورمز الـ QR Code لطباعته.",
+    step4Desc: "اشتراك شهري بسيط لتحصل فوراً على الرابط المباشر ورمز الـ QR Code لطباعته.",
     authModalTitle: "تجهيز حسابك",
     authModalDesc: "أدخل بريداً إلكترونياً وكلمة مرور لحفظ المنيو، ثم سننتقل للدفع الآمن لتفعيل الاشتراك.",
     authEmailPlaceholder: "البريد الإلكتروني",
@@ -27,6 +66,7 @@ export const translations = {
     loadingText: "جاري تأكيد الدفع وتجهيز المنيو...",
     loadingSub: "الرجاء عدم إغلاق هذه الصفحة ⏳",
     errorTitle: "حدث خطأ!",
+    errorDesc: "حدث خطأ غير متوقع. قد تكون الجلسة انتهت، يرجى المحاولة مرة أخرى أو التواصل مع الدعم.",
     backHomeBtn: "العودة للرئيسية",
     heroTitle: "اصنع منيو مطعمك بدقائق",
     heroDesc: "منصة احترافية تتيح لك بناء قائمة طعام رقمية لمطعمك بكل سهولة وبدون أي خبرة برمجية.",
@@ -38,8 +78,6 @@ export const translations = {
     except: 'ما عدا',
     comma: '، ',
     navStart: "ابدأ الآن",
-    navMenus: "المطاعم المشتركة",
-    navEditMenu: "تعديل مطعمي",
     heroTitle1: "اصنع المنيو الرقمي لمطعمك",
     heroTitle2: "في دقائق معدودة",
     heroSub: "بدون مصممين، بدون استضافة، وبدون تعقيد. ادخل بيانات مطعمك، أضف الأطباق، وانشر المنيو بضغطة زر.",
@@ -77,9 +115,54 @@ export const translations = {
     emailPlaceholder: "البريد الإلكتروني",
     passwordPlaceholder: "كلمة المرور",
     loginBtn: "دخول إلى لوحة التحكم",
-    loginLoading: "جاري التحقق..."
+    loginLoading: "جاري التحقق...",
+    navMenus: "اكتشف المطاعم", 
+    navEditMenu: "تسجيل الدخول", 
+    privacyConsent: "أسمح بعرض مطعمي في صفحة 'اكتشف المطاعم' (اختياري)"
   },
   he: {
+    trustSection: {
+      title: "התחל בביטחון",
+      subtitle: "כל מה שצריך כדי להשיק את תפריט המסעדה שלך בקלות: מנוי גמיש, תמיכה מהירה ותשלום מאובטח.",
+      faqTitle: "שאלות נפוצות",
+      faqSubtitle: "תשובות קצרות וברורות לשאלות החשובות ביותר.",
+      supportNote: "יש עדיין משהו שלא ברור? שלחו לנו הודעה ב-WhatsApp ונשמח לעזור.",
+      cards: {
+        cancelAnytime: {
+          title: "ביטול בכל עת",
+          desc: "מנוי חודשי גמיש שאפשר להפסיק מתי שרוצים.",
+        },
+        whatsappSupport: {
+          title: "תמיכה ב-WhatsApp",
+          desc: "אנחנו משתדלים להשיב לכל פנייה בתוך עד 12 שעות.",
+        },
+        usedByRestaurants: {
+          title: "בנוי למסעדות",
+          desc: "מתאים למסעדות שרוצות תפריט דיגיטלי פשוט וקל לניהול.",
+        },
+        securePayment: {
+          title: "תשלום מאובטח",
+          desc: "אמצעי תשלום בטוחים ואמינים לחוויית מנוי נוחה וברורה.",
+        },
+      },
+      faq: {
+        stopSubscription: {
+          q: "מה קורה אם אני מפסיק את המנוי?",
+          a: "התפריט יפסיק להיות זמין לציבור, ותוכלו לחזור בהמשך, לחדש את המנוי ולהמשיך לערוך.",
+        },
+        exportPdf: {
+          q: "אפשר לייצא את התפריט ל-PDF?",
+          a: "כן, אפשר לספק גרסת PDF להדפסה או לשימוש כשאין חיבור לאינטרנט.",
+        },
+        editAfterPublishing: {
+          q: "אפשר לערוך אחרי הפרסום?",
+          a: "כן, אפשר לעדכן מנות, מחירים וקטגוריות ואז לפרסם מחדש את הגרסה המעודכנת.",
+        },
+      },
+    },
+    navMenus: "גלה מסעדות",
+    navEditMenu: "התחברות",
+    privacyConsent: "אני מאשר להציג את המסעדה שלי בעמוד 'גלה מסעדות' (אופציונלי)",
     howItWorksTitle: "איך זה עובד?",
     step1Title: "עיצוב בסיסי",
     step1Desc: "הזן את פרטי המסעדה שלך, בחר את צבעי המותג והעלה את הלוגו שלך.",
@@ -88,7 +171,7 @@ export const translations = {
     step3Title: "יצירת חשבון",
     step3Desc: "צור חשבון בקליק אחד כדי לשמור את העבודה שלך ולערוך את התפריט בכל עת בעתיד.",
     step4Title: "תשלום ופרסום",
-    step4Desc: "מנוי חודשי משתלם (רק 49.90 ₪) לקבלת הקישור הישיר וקוד ה-QR להדפסה באופן מיידי.",
+    step4Desc: "מנוי חודשי משתלם לקבלת הקישור הישיר וקוד ה-QR להדפסה באופן מיידי.",
     authModalTitle: "הגדרת החשבון שלך",
     authModalDesc: "הזן אימייל וסיסמה כדי לשמור את התפריט, ולאחר מכן נעבור לתשלום מאובטח להפעלת המנוי.",
     authEmailPlaceholder: "אימייל",
@@ -107,6 +190,7 @@ export const translations = {
     loadingText: "מאשר תשלום ומכין תפריט...",
     loadingSub: "נא לא לסגור דף זה ⏳",
     errorTitle: "אירעה שגיאה!",
+    errorDesc: "אירעה שגיאה בלתי צפויה. ייתכן שההפעלה הסתיימה, אנא נסה שוב או צור קשר עם התמיכה.",
     backHomeBtn: "חזרה לדף הבית",
     heroTitle: "צור תפריט למסעדה שלך בדקות",
     heroDesc: "פלטפורמה מקצועית המאפשרת לך לבנות תפריט דיגיטלי למסעדה שלך בקלות וללא כל ניסיון בתכנות.",
@@ -118,8 +202,6 @@ export const translations = {
     except: 'למעט',
     comma: ', ',
     navStart: "התחל עכשיו",
-    navMenus: "מסעדות רשומות",
-    navEditMenu: "ערוך תפריט",
     heroTitle1: "צור תפריט דיגיטלי למסעדה שלך",
     heroTitle2: "בתוך דקות ספורות",
     heroSub: "בלי מעצבים, בלי אחסון ובלי סיבוכים. הזן את פרטי המסעדה, הוסף מנות ופרסם בלחיצת כפתור.",
@@ -160,6 +242,48 @@ export const translations = {
     loginLoading: "מאמת..."
   },
   en: {
+    trustSection: {
+      title: "Start with confidence",
+      subtitle: "Everything you need to launch your restaurant menu easily: flexible subscription, fast support, and secure payment.",
+      faqTitle: "Quick FAQ",
+      faqSubtitle: "Short and clear answers to the most important questions.",
+      supportNote: "Is there still something unclear? Send us a message on WhatsApp and we’ll be happy to help.",
+      cards: {
+        cancelAnytime: {
+          title: "Cancel anytime",
+          desc: "A flexible monthly subscription you can stop whenever you want.",
+        },
+        whatsappSupport: {
+          title: "WhatsApp support",
+          desc: "We reply to all inquiries within 12 hours at most.",
+        },
+        usedByRestaurants: {
+          title: "Built for restaurants",
+          desc: "Perfect for restaurants that want a simple and easy-to-manage digital menu.",
+        },
+        securePayment: {
+          title: "Secure payment",
+          desc: "Safe and reliable payment methods for a smooth subscription experience.",
+        },
+      },
+      faq: {
+        stopSubscription: {
+          q: "What happens if I stop my subscription?",
+          a: "Your menu will no longer stay publicly published, but you can come back later, renew your subscription, and continue editing.",
+        },
+        exportPdf: {
+          q: "Can I export the menu to PDF?",
+          a: "Yes, a PDF version can be provided for printing or for use when internet access is unavailable.",
+        },
+        editAfterPublishing: {
+          q: "Can I edit after publishing?",
+          a: "Yes, you can update items, prices, and categories, then republish the latest version.",
+        },
+      },
+    },
+    navMenus: "Discover Restaurants",
+    navEditMenu: "Member Login",
+    privacyConsent: "I agree to showcase my menu on the 'Discover' page (Optional)",
     howItWorksTitle: "How it works?",
     step1Title: "Basic Design",
     step1Desc: "Enter your restaurant details, choose your brand colors, and upload your logo.",
@@ -168,7 +292,7 @@ export const translations = {
     step3Title: "Create Account",
     step3Desc: "Create an account in one click to save your work and edit your menu anytime in the future.",
     step4Title: "Pay & Publish",
-    step4Desc: "A simple monthly subscription (only 49.90 ₪) to instantly get your live link and print-ready QR code.",
+    step4Desc: "A simple monthly subscription to instantly get your live link and print-ready QR code.",
     authModalTitle: "Setup Your Account",
     authModalDesc: "Enter an email and password to save your menu, then we'll proceed to secure payment to activate your subscription.",
     authEmailPlaceholder: "Email Address",
@@ -187,6 +311,7 @@ export const translations = {
     loadingText: "Confirming payment & preparing menu...",
     loadingSub: "Please do not close this page ⏳",
     errorTitle: "An Error Occurred!",
+    errorDesc: "An unexpected error occurred. The session may have expired, please try again or contact support.",
     backHomeBtn: "Back to Home",
     heroTitle: "Create Your Restaurant Menu in Minutes",
     heroDesc: "A professional platform that allows you to build a digital food menu for your restaurant easily and without any programming experience.",
@@ -198,8 +323,6 @@ export const translations = {
     except: 'except',
     comma: ', ',
     navStart: "Start Now",
-    navMenus: "Registered Menus",
-    navEditMenu: "Edit My Menu",
     heroTitle1: "Create a Digital Menu for your Restaurant",
     heroTitle2: "In just a few minutes",
     heroSub: "No designers, no hosting, no hassle. Enter your details, add dishes, and publish with one click.",

@@ -11,6 +11,11 @@ const MenuSchema = new mongoose.Schema({
     type: String,
     unique: true
   },
+  // 🚀 إضافة حقل الخصوصية (الافتراضي: مخفي)
+  isPublic: {
+    type: Boolean,
+    default: false
+  },
   restaurantName: { type: String, required: true },
   location: String,
   openingDays: String,

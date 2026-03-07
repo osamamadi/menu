@@ -44,6 +44,7 @@ export default function BuilderPage() {
     logo: '',
     template: 'classic',
     theme: { primary: '#203c25', light: '#f4f1ea' }, 
+    isPublic: false, 
     categories: [
       {
         title: '',
@@ -58,19 +59,30 @@ export default function BuilderPage() {
   const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [publishedLink, setPublishedLink] = useState('');
 
+  const [isChecking, setIsChecking] = useState(true);
+
+  // 🚀 الفحص الدقيق والحماية من الرابط المباشر
   useEffect(() => {
-    const draft = localStorage.getItem('menuDraftInfo');
+    // نقرأ من الـ sessionStorage (الذي يختفي بمجرد فتح تاب جديد)
+    const draft = sessionStorage.getItem('menuDraftInfo');
+    
     if (draft) {
-      const parsedDraft = JSON.parse(draft);
-      if (!parsedDraft.restaurantName || parsedDraft.restaurantName.trim() === '') {
-        alert("يجب إدخال اسم المطعم أولاً.");
-        router.push('/');
-        return; 
+      try {
+        const parsedDraft = JSON.parse(draft);
+        if (!parsedDraft.restaurantName || parsedDraft.restaurantName.trim() === '' || !parsedDraft.phone || parsedDraft.phone.trim() === '') {
+          sessionStorage.removeItem('menuDraftInfo'); // تنظيف للضمان
+          router.replace('/');
+          return; 
+        }
+        setMenuData(prev => ({ ...prev, ...parsedDraft }));
+        setIsChecking(false); 
+      } catch (error) {
+        sessionStorage.removeItem('menuDraftInfo');
+        router.replace('/');
       }
-      setMenuData(prev => ({ ...prev, ...parsedDraft }));
     } else {
-       alert("يجب البدء من الصفحة الرئيسية.");
-       router.push('/');
+       // طرد فوري إذا لم يأتِ من الصفحة الرئيسية
+       router.replace('/');
     }
   }, [router]);
 
@@ -84,7 +96,8 @@ export default function BuilderPage() {
 
     setIsPublishing(true);
     try {
-      localStorage.setItem('pendingMenuData', JSON.stringify({ menuData, credentials }));
+      // 🚀 حفظ بيانات الدفع مؤقتاً في sessionStorage أيضاً
+      sessionStorage.setItem('pendingMenuData', JSON.stringify({ menuData, credentials }));
 
       const response = await fetch('/api/checkout', {
         method: 'POST',
@@ -121,6 +134,14 @@ export default function BuilderPage() {
     alert('تم نسخ الرابط بنجاح!');
   };
 
+  if (isChecking) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#fdfbf7] font-black text-xl text-[#203c25] animate-pulse">
+        جاري التجهيز... ⏳
+      </div>
+    );
+  }
+
   return (
     <main dir={direction} className="flex flex-col min-h-screen bg-[#fdfbf7] font-sans selection:bg-[#d8cbb8]">
       <NavBar t={t} lang={lang} setLang={handleLangChange} />
@@ -128,11 +149,10 @@ export default function BuilderPage() {
       <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-6 relative">
         <div className="flex justify-between items-center mb-8 bg-white p-4 rounded-2xl shadow-sm border border-[#eee9df]">
           <h1 className="text-xl sm:text-2xl font-black text-[#203c25] flex items-center gap-2">
-            <span className="bg-[#f4f1ea] p-2 rounded-xl text-xl">✨</span>
             {t.builderTitle}
           </h1>
           <button onClick={() => setShowPreview(!showPreview)} className="bg-[#203c25] text-white px-6 py-2 rounded-xl font-bold hover:bg-[#152718] transition-all flex items-center gap-2 shadow-md">
-            {showPreview ? "✍️ تعديل البيانات" : "👁️ معاينة حية"}
+            {showPreview ? (lang === 'en' ? "Edit Data" : lang === 'he' ? "ערוך נתונים" : "تعديل البيانات") : (lang === 'en' ? "Live Preview" : lang === 'he' ? "תצוגה מקדימה" : "معاينة حية")}
           </button>
         </div>
 
@@ -198,7 +218,7 @@ export default function BuilderPage() {
                     disabled={isPublishing} 
                     className="flex-[2] bg-[#203c25] text-white font-black py-4 rounded-xl hover:bg-[#152718] transition-colors disabled:opacity-50 flex justify-center items-center gap-2 shadow-lg shadow-[#203c25]/20"
                   >
-                    {isPublishing ? t.publishingText : t.authPayBtn} 💳
+                    {isPublishing ? (t.publishingText || "جاري التحويل...") : t.authPayBtn}
                   </button>
                   <button 
                     onClick={() => setShowAuthModal(false)} 

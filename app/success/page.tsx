@@ -13,17 +13,15 @@ function SuccessContent() {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get('session_id');
 
-  // 🌍 نبدأ بـ null لمنع ظهور اللغة العربية الافتراضية قبل التحقق من خيارات المستخدم
   const [lang, setLang] = useState<Lang | null>(null);
   const [direction, setDirection] = useState<'rtl'|'ltr'>('rtl');
 
   useEffect(() => {
-    // قراءة اللغة المحفوظة فور تحميل المكون
     const savedLang = localStorage.getItem('appLang') as Lang;
     if (savedLang) {
       setLang(savedLang);
     } else {
-      setLang('ar'); // الافتراضي في حال عدم وجود لغة محفوظة
+      setLang('ar'); 
     }
   }, []);
 
@@ -31,7 +29,6 @@ function SuccessContent() {
     if (lang) {
       const dir = lang === 'en' ? 'ltr' : 'rtl';
       setDirection(dir);
-      // تحديث خصائص المستند لضمان استقرار التخطيط
       document.documentElement.dir = dir;
       document.documentElement.lang = lang;
     }
@@ -47,7 +44,6 @@ function SuccessContent() {
   const [errorMessage, setErrorMessage] = useState('');
   const [isDownloading, setIsDownloading] = useState(false);
 
-  // الانتظار حتى يتم تحديد اللغة قبل عرض الترجمات
   const t = lang ? translations[lang] : null;
 
   useEffect(() => {
@@ -58,10 +54,13 @@ function SuccessContent() {
 
     const processPaymentAndPublish = async () => {
       try {
-        const pendingDataStr = localStorage.getItem('pendingMenuData');
+        // 🚀 التعديل السحري هنا: القراءة من sessionStorage بدلاً من localStorage
+        const pendingDataStr = sessionStorage.getItem('pendingMenuData');
+        
         if (!pendingDataStr) {
           setStatus('error');
-          setErrorMessage(t.errorTitle || "Error");
+          // تغيير بسيط عشان ما تطبع نفس الكلمة مرتين
+          setErrorMessage(t.errorDesc || "لم نتمكن من العثور على بيانات المنيو. قد تكون الجلسة انتهت.");
           return;
         }
 
@@ -76,20 +75,24 @@ function SuccessContent() {
         const data = await res.json();
 
         if (data.success) {
-          localStorage.removeItem('pendingMenuData');
-          localStorage.removeItem('menuDraftInfo');
+          // 🚀 التعديل هنا: تنظيف sessionStorage بعد النجاح
+          sessionStorage.removeItem('pendingMenuData');
+          sessionStorage.removeItem('menuDraftInfo');
+          localStorage.removeItem('menuDraftInfo'); // احتياط في حال كان في بقايا قديمة
+          
           sessionStorage.setItem('payment_processed', sessionId || 'done');
+          
           const finalSlug = data.slug || data.menuId;
           setPublishedLink(`${window.location.origin}/menus/${finalSlug}`);
           setStatus('success');
         } else {
           setStatus('error');
-          setErrorMessage(data.message || t.errorTitle);
+          setErrorMessage(data.message || t.errorDesc || "حدث خطأ غير متوقع");
         }
       } catch (error) {
         console.error(error);
         setStatus('error');
-        setErrorMessage(t.errorTitle);
+        setErrorMessage(t.errorDesc || "فشل الاتصال بالخادم");
       }
     };
 
@@ -118,7 +121,6 @@ function SuccessContent() {
     }
   };
 
-  // حالة انتظار القراءة من الـ localStorage
   if (!lang || !t) return (
     <div className="min-h-screen bg-[#fdfbf7] flex items-center justify-center font-black text-[#203c25] text-xl">
        ...

@@ -16,7 +16,6 @@ export default function BuilderForm({ data, setData, onPublish, isPublishing, t 
     setData((prev: any) => ({ ...prev, [field]: value }));
   };
 
-  // 🚀 التعديل هون: القسم الجديد صار ينزل معاه (items) فيها وجبة واحدة فاضية جاهزة للتعبئة
   const addCategory = () => setData((prev: any) => ({ 
     ...prev, 
     categories: [...prev.categories, { 
@@ -158,6 +157,27 @@ export default function BuilderForm({ data, setData, onPublish, isPublishing, t 
         setUseAiAssistant={setUseAiAssistant}
         t={t} 
       />
+
+      {/* 🚀 مربع الخصوصية المُضاف لمنع الإيرور */}
+      <div className="bg-white p-6 rounded-3xl shadow-sm border border-[#eee9df] mb-8 mt-8">
+        <label className="flex items-center gap-4 cursor-pointer group w-fit">
+          <div className="relative flex items-center justify-center">
+            <input 
+              type="checkbox" 
+              // 🚀 || false تمنع خطأ "uncontrolled to controlled"
+              checked={data?.isPublic || false}
+              onChange={(e) => setData({ ...data, isPublic: e.target.checked })}
+              className="peer appearance-none w-6 h-6 border-2 border-[#203c25] rounded bg-[#fdfbf7] checked:bg-[#203c25] transition-colors cursor-pointer"
+            />
+            <svg className="absolute w-4 h-4 text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <span className="text-sm md:text-base font-bold text-gray-800 group-hover:text-[#203c25] transition-colors select-none">
+            {t?.privacyConsent || "أسمح بعرض مطعمي في صفحة 'اكتشف المطاعم' (اختياري)"}
+          </span>
+        </label>
+      </div>
 
       <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/80 backdrop-blur-md border-t border-[#eee9df] z-50">
         <div className="max-w-2xl mx-auto">

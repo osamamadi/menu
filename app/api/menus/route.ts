@@ -7,8 +7,8 @@ export async function GET() {
     // 1. الاتصال بقاعدة البيانات
     await dbConnect();
     
-    // 2. جلب جميع المطاعم من الأحدث للأقدم
-    const menus = await Menu.find({}).sort({ createdAt: -1 });
+    // 2. 🚀 جلب جميع المطاعم التي وافق أصحابها على العرض (isPublic: true) فقط
+    const menus = await Menu.find({ isPublic: true }).sort({ createdAt: -1 });
     
     // 3. إرسالها للصفحة
     return NextResponse.json({ success: true, menus }, { status: 200 });
