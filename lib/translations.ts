@@ -1,6 +1,11 @@
 export const translations = {
   ar: {
+    alertLocation: "الرجاء تحديد الموقع أو اختيار 'عمل من البيت' للبدء!",
     trustSection: {
+      phoneErrorExactly: "⚠️ رقم الهاتف يجب أن يتكون من 10 أرقام بالضبط",
+      homeBusinessLabel: "🏠 عمل من البيت (بدون عنوان محدد)",
+      locExample: "العنوان — مثال: شارع البحر 9، عكا",
+      uploadLogoLabel: "ارفع شعار",
       title: "ابدأ بثقة",
       subtitle: "كل ما تحتاجه لإطلاق منيو مطعمك بسهولة: اشتراك مرن، دعم سريع، ودفع آمن.",
       faqTitle: "أسئلة سريعة",
@@ -84,7 +89,7 @@ export const translations = {
     formTitle: "تفاصيل المطعم الأساسية",
     logoLabel: "لوجو (اختياري)",
     logoUploading: "جاري الرفع...",
-    namePlaceholder: "اسم المطعم (مطلوب)",
+    namePlaceholder: "اسم المطعم",
     locPlaceholder: "الموقع (مثال: عكا، شارع البحر)",
     daysPlaceholder: "أيام الدوام",
     hoursPlaceholder: "ساعات العمل (اختياري)",
@@ -121,7 +126,12 @@ export const translations = {
     privacyConsent: "أسمح بعرض مطعمي في صفحة 'اكتشف المطاعم' (اختياري)"
   },
   he: {
+    alertLocation: "אנא הזן מיקום או בחר 'עסק ביתי' כדי להתחיל!",
     trustSection: {
+      phoneErrorExactly: "⚠️ מספר הטלפון חייב להכיל בדיוק 10 ספרות",
+      homeBusinessLabel: "🏠 עסק ביתי (ללא כתובת ספציפית)",
+      locExample: "כתובת — לדוגמה: אנילביץ 9, עכו",
+      uploadLogoLabel: "העלה לוגו",
       title: "התחל בביטחון",
       subtitle: "כל מה שצריך כדי להשיק את תפריט המסעדה שלך בקלות: מנוי גמיש, תמיכה מהירה ותשלום מאובטח.",
       faqTitle: "שאלות נפוצות",
@@ -208,10 +218,10 @@ export const translations = {
     formTitle: "פרטי מסעדה בסיסיים",
     logoLabel: "לוגו (אופציונלי)",
     logoUploading: "מעלה...",
-    namePlaceholder: "שם המסעדה (חובה)",
-    locPlaceholder: "מיקום (לדוגמה: אלנבי, תל אביב)",
+    namePlaceholder: "שם המסעדה",
+    locPlaceholder: "מיקום",
     daysPlaceholder: "ימי פעילות",
-    hoursPlaceholder: "שעות פעילות (אופציונלי)",
+    hoursPlaceholder: "שעות פעילות",
     phonePlaceholder: "מספר טלפון",
     formBtn: "בואו נעצב את התפריט",
     footerRights: "כל הזכויות שמורות © 2026",
@@ -242,7 +252,12 @@ export const translations = {
     loginLoading: "מאמת..."
   },
   en: {
+    alertLocation: "Please enter a location or select 'Home Business' to start!",
     trustSection: {
+      phoneErrorExactly: "⚠️ Phone number must be exactly 10 digits",
+      homeBusinessLabel: "🏠 Home Business (No specific address)",
+      locExample: "Address — e.g., 5th Ave, NY",
+      uploadLogoLabel: "Upload Logo",
       title: "Start with confidence",
       subtitle: "Everything you need to launch your restaurant menu easily: flexible subscription, fast support, and secure payment.",
       faqTitle: "Quick FAQ",
@@ -330,10 +345,10 @@ export const translations = {
     formTitle: "Basic Restaurant Details",
     logoLabel: "Logo (Optional)",
     logoUploading: "Uploading...",
-    namePlaceholder: "Restaurant Name (Required)",
-    locPlaceholder: "Location (e.g., New York, 5th Ave)",
+    namePlaceholder: "Restaurant Name",
+    locPlaceholder: "Location",
     daysPlaceholder: "Opening Days",
-    hoursPlaceholder: "Opening Hours (Optional)",
+    hoursPlaceholder: "Opening Hours",
     phonePlaceholder: "Phone Number",
     formBtn: "Let's design the menu",
     footerRights: "All Rights Reserved © 2026",

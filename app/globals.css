@@ -5,10 +5,30 @@
   --foreground: #171717;
 }
 
+/* ========================================== */
+/* 🚀 سحر تغيير الخطوط التلقائي حسب اللغة */
+/* ========================================== */
+
+/* 🇸🇦 للعربي */
+:lang(ar) {
+  --font-main: var(--font-almarai), sans-serif;
+}
+
+/* 🇮🇱 للعبري */
+:lang(he) {
+  --font-main: var(--font-rubik), sans-serif;
+}
+
+/* 🇺🇸 للإنجليزي */
+:lang(en) {
+  --font-main: var(--font-en), sans-serif;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  /* 🚀 إخبار Tailwind بأن الخط الافتراضي هو خطنا الديناميكي */
+  --font-sans: var(--font-main);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,9 +42,11 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* 🚀 تطبيق الخط على كامل الصفحة */
+  font-family: var(--font-main);
 }
 
+/* عشان نخفي سكرول بار الأقسام ونخليه أرتب */
 .custom-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -32,7 +54,10 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ========================================== */
 /* Custom Animations for Menu Maker */
+/* ========================================== */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(25px); }
   to { opacity: 1; transform: translateY(0); }
@@ -49,23 +74,13 @@ body {
   animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* عشان نخفي سكرول بار الأقسام ونخليه أرتب */
-.custom-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.custom-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
 /* إعدادات الحركات (Animations) الخاصة بالـ Hero Section */
 @theme {
-  /* تعريف أسماء الحركات وسرعتها */
   --animate-float-slow: float 8s ease-in-out infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-fast: float 4s ease-in-out infinite;
   --animate-float-reverse: float-reverse 7s ease-in-out infinite;
 
-  /* تعريف تفاصيل الحركة (الطلوع والنزول) */
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-20px); }

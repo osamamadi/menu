@@ -78,10 +78,18 @@ export default function LandingPage() {
       alert(t.alertName);
       return;
     }
+    
     if (!info.phone || info.phone.trim() === '') {
-      alert(t.alertPhone || "الرجاء إدخال رقم الهاتف للبدء!"); 
+      alert(t.alertPhone); 
       return;
     }
+
+    // 🚀 الفحص الجديد للموقع (إجباري)
+    if (!info.location || info.location.trim() === '') {
+      alert(t.alertLocation);
+      return;
+    }
+
     sessionStorage.setItem('menuDraftInfo', JSON.stringify(info));
     router.push('/builder');
   };
