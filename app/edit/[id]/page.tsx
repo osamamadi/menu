@@ -6,9 +6,9 @@ import NavBar from '@/components/landing/NavBar';
 import Footer from '@/components/landing/Footer';
 import { translations } from '@/lib/translations';
 
+// 🚀 تم حذف StoryTemplate من هنا نهائياً
 import ClassicTemplate from '@/components/templates/ClassicTemplate';
 import AccordionTemplate from '@/components/templates/AccordionTemplate';
-import StoryTemplate from '@/components/templates/StoryTemplate';
 
 type Lang = 'ar' | 'he' | 'en';
 
@@ -99,7 +99,6 @@ export default function EditMenuPage() {
     setIsPublishing(false);
   };
 
-  // 🚀 شاشة التحميل الصارمة: لن يرى المستخدم أي شيء من كود التعديل حتى ينجح الفحص
   if (isCheckingAuth || !menuData) {
       return (
         <div className="min-h-screen flex items-center justify-center bg-[#fdfbf7] font-black text-xl text-[#203c25] animate-pulse">
@@ -112,19 +111,9 @@ export default function EditMenuPage() {
     <main dir={direction} className="flex flex-col min-h-screen bg-[#fdfbf7] font-sans selection:bg-[#d8cbb8]">
       <NavBar t={t} lang={lang} setLang={setLang} />
       
-      <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-6 relative">
-        <div className="flex justify-between items-center mb-8 bg-white p-4 rounded-2xl shadow-sm border border-[#eee9df]">
-          <h1 className="text-xl sm:text-2xl font-black text-[#203c25] flex items-center gap-2">
-            {t.editMenuTitle}
-          </h1>
-          <button 
-            onClick={() => setShowPreview(!showPreview)} 
-            className="bg-[#203c25] text-white px-6 py-2 rounded-xl font-bold hover:bg-[#152718] transition-all flex items-center gap-2 shadow-md"
-          >
-            {showPreview ? t.editMenuTitle : (lang === 'en' ? "Live Preview" : lang === 'he' ? "תצוגה מקדימה" : "معاينة حية")}
-          </button>
-        </div>
-
+      {/* 🚀 إزالة الهيدر القديم وتعديل الـ Padding ليتناسب مع البار السفلي */}
+      <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-6 relative pb-24">
+        
         <div className="grid grid-cols-1 gap-8">
           {showPreview ? (
             <div className="border-4 border-[#203c25] rounded-[3rem] overflow-hidden shadow-2xl bg-white min-h-[700px] relative animate-fade-in max-w-md mx-auto w-full">
@@ -133,22 +122,41 @@ export default function EditMenuPage() {
               </div>
               {menuData.template === 'classic' && <ClassicTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
               {menuData.template === 'accordion' && <AccordionTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
-              {menuData.template === 'story' && <StoryTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
+              {/* 🚀 تم حذف StoryTemplate من هنا أيضاً */}
             </div>
           ) : (
             <div className="max-w-3xl mx-auto w-full animate-fade-in">
               <BuilderForm 
                 data={menuData} 
                 setData={setMenuData} 
-                onPublish={handleUpdate} 
-                isPublishing={isPublishing} 
-                t={{...t, publishBtn: t.saveChangesBtn}} 
+                t={t} 
               />
             </div>
           )}
         </div>
       </div>
+
       <Footer t={t} />
+
+      {/* 🚀 إضافة البار السفلي الجديد (50/50) الخاص بالتعديل */}
+      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/90 backdrop-blur-md border-t border-[#eee9df] z-50 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+        <div className="max-w-3xl mx-auto flex gap-3 sm:gap-4">
+          <button 
+            onClick={() => setShowPreview(!showPreview)} 
+            className="flex-1 bg-[#f4f1ea] text-[#203c25] font-black py-4 rounded-2xl text-lg sm:text-xl hover:bg-[#d8cbb8] transition-all flex items-center justify-center gap-2 border-2 border-[#203c25]"
+          >
+            {showPreview ? (lang === 'en' ? "Edit Menu" : lang === 'he' ? "ערוך תפריט" : "تعديل المنيو") : (lang === 'en' ? "Preview 📱" : lang === 'he' ? "תצוגה 📱" : "معاينة 📱")}
+          </button>
+
+          <button 
+            onClick={handleUpdate} 
+            disabled={isPublishing} 
+            className="flex-1 bg-[#203c25] text-[#fdfbf7] font-black py-4 rounded-2xl text-lg sm:text-xl hover:bg-[#152718] disabled:opacity-50 shadow-xl shadow-black/10 transition-transform active:scale-95 flex items-center justify-center gap-2"
+          >
+            {isPublishing ? (t.publishingBtn || "جاري الحفظ...") : (t.saveChangesBtn || "حفظ التعديلات")}
+          </button>
+        </div>
+      </div>
     </main>
   );
 }
