@@ -37,9 +37,7 @@ export default function AllMenusPage() {
       <NavBar t={t} lang={lang} setLang={setLang} />
       
       <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-6">
-        <h1 className="text-3xl sm:text-4xl font-black text-[#203c25] mb-8 text-center">
-          🍽️ {t.navMenus}
-        </h1>
+        
         
         {loading ? (
           <div className="text-center font-bold text-xl mt-20 animate-pulse">جاري تحميل المطاعم... ⏳</div>

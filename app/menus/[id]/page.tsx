@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation'; // استخدام آمن جداً للإصدار 15
 import ClassicTemplate from '@/components/templates/ClassicTemplate';
 import AccordionTemplate from '@/components/templates/AccordionTemplate';
-import StoryTemplate from '@/components/templates/StoryTemplate';
 
 export default function MenuViewerPage() {
   const params = useParams();
@@ -54,7 +53,6 @@ export default function MenuViewerPage() {
       {/* عرض القالب بناءً على اختيار صاحب المطعم */}
       {menu.template === 'classic' && <ClassicTemplate menu={menu} theme={menu.theme} setSelectedItem={() => {}} />}
       {menu.template === 'accordion' && <AccordionTemplate menu={menu} theme={menu.theme} setSelectedItem={() => {}} />}
-      {menu.template === 'story' && <StoryTemplate menu={menu} theme={menu.theme} setSelectedItem={() => {}} />}
     </main>
   );
 }

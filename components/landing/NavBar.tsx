@@ -52,10 +52,7 @@ export default function NavBar({ t, lang, setLang, scrollToForm }: any) {
         </div>
 
         <div className="flex gap-4 sm:gap-6 font-bold text-gray-800 text-sm sm:text-base items-center">
-          <Link href="/menus" className="hover:text-[#203c25] transition-colors">
-            {t.navMenus}
-          </Link>
-          
+          {/* 🚀 تم مسح كبسة اكتشف المطاعم */}
           <Link href="/login" className="bg-[#203c25] text-white px-5 py-2.5 rounded-xl text-sm hover:bg-[#152718] transition-colors shadow-sm flex items-center gap-2">
             👤 {t.navEditMenu}
           </Link>
@@ -97,9 +94,7 @@ export default function NavBar({ t, lang, setLang, scrollToForm }: any) {
             ))}
           </div>
 
-          <Link href="/menus" onClick={() => setIsMobileMenuOpen(false)} className="w-full text-center hover:text-[#203c25] transition-colors py-2 text-lg">
-            {t.navMenus}
-          </Link>
+          {/* 🚀 تم مسح كبسة اكتشف المطاعم للموبايل */}
           
           <Link href="/login" onClick={() => setIsMobileMenuOpen(false)} className="w-full flex justify-center items-center gap-2 bg-[#203c25] text-white px-6 py-4 rounded-xl hover:bg-[#152718] transition-colors shadow-sm mt-2 text-lg">
             👤 {t.navEditMenu}

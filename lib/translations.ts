@@ -1,10 +1,33 @@
+// lib/translations.ts
 export const translations = {
   ar: {
-    alertLocation: "الرجاء تحديد الموقع أو اختيار 'عمل من البيت' للبدء!",
+    alertLocation: "الرجاء تحديد المدينة والشارع أو اختيار 'عمل من البيت' للبدء!",
+    restTypePlaceholder: "نوع المطعم (مثال: مقهى، وجبات سريعة...)",
+    menuLangLabel: "لغة المنيو الأساسية",
+    shortDescPlaceholder: "وصف قصير يجذب الزبائن (مثال: أشهى المأكولات الإيطالية في قلب المدينة...)",
+    bgPicLabel: "صورة الغلاف (اختياري)",
+    socialLinksLabel: "روابط التواصل والتوصيل",
+    haatLink: "رابط مطعمك على تطبيق HAAT",
+    socialWhatsapp: "رقم الواتساب للطلبات (مثال: 972500000000+)",
+    socialInsta: "رابط حساب الإنستغرام",
+    
+    // 🚀 مفاتيح العناوين الجديدة
+    cityPlaceholder: "المدينة / البلدة (مثال: عكا)",
+    addressPlaceholder: "الشارع ورقم المبنى (مثال: شارع البحر 9)",
+    
+    setupStep1Title: "تفاصيل المطعم (إلزامي)",
+    setupStep1Desc: "أكمل بيانات الاتصال والموقع",
+    setupNextHoursBtn: "التالي: ساعات العمل",
+    setupStep2Title: "ساعات وأيام العمل",
+    setupStep2Desc: "متى تستقبل طلبات زبائنك؟",
+    setupNextVisualBtn: "التالي: الهوية البصرية وشكل المنيو",
+    setupStep3Title: "الهوية البصرية وشكل المنيو",
+    setupStep3Desc: "ارفع شعارك واختر شكل المنيو",
+    setupFinishBtn: "إنهاء والبدء بترتيب المنيو ✨",
+
     trustSection: {
       phoneErrorExactly: "⚠️ رقم الهاتف يجب أن يتكون من 10 أرقام بالضبط",
       homeBusinessLabel: "🏠 عمل من البيت (بدون عنوان محدد)",
-      locExample: "العنوان — مثال: شارع البحر 9، عكا",
       uploadLogoLabel: "ارفع شعار",
       title: "ابدأ بثقة",
       subtitle: "كل ما تحتاجه لإطلاق منيو مطعمك بسهولة: اشتراك مرن، دعم سريع، ودفع آمن.",
@@ -12,36 +35,15 @@ export const translations = {
       faqSubtitle: "إجابات مختصرة وواضحة على أهم الأسئلة.",
       supportNote: "هل ما زال هناك شيء غير واضح؟ أرسل لنا رسالة عبر واتساب وسنكون سعداء بمساعدتك.",
       cards: {
-        cancelAnytime: {
-          title: "إلغاء في أي وقت",
-          desc: "اشتراك شهري مرن يمكنك إيقافه متى شئت.",
-        },
-        whatsappSupport: {
-          title: "دعم عبر واتساب",
-          desc: "نرد على جميع الاستفسارات خلال 12 ساعة كحد أقصى.",
-        },
-        usedByRestaurants: {
-          title: "مصمم للمطاعم",
-          desc: "مناسب للمطاعم التي تريد منيو رقمي بسيط وسهل الإدارة.",
-        },
-        securePayment: {
-          title: "دفع آمن",
-          desc: "وسائل دفع آمنة وموثوقة لاشتراك واضح ومريح.",
-        },
+        cancelAnytime: { title: "إلغاء في أي وقت", desc: "اشتراك شهري مرن يمكنك إيقافه متى شئت." },
+        whatsappSupport: { title: "دعم عبر واتساب", desc: "نرد على جميع الاستفسارات خلال 12 ساعة كحد أقصى." },
+        usedByRestaurants: { title: "مصمم للمطاعم", desc: "مناسب للمطاعم التي تريد منيو رقمي بسيط وسهل الإدارة." },
+        securePayment: { title: "دفع آمن", desc: "وسائل دفع آمنة وموثوقة لاشتراك واضح ومريح." },
       },
       faq: {
-        stopSubscription: {
-          q: "ماذا يحدث إذا أوقفت الاشتراك؟",
-          a: "سيتوقف نشر المنيو للعامة، ويمكنك العودة لاحقاً وتجديد الاشتراك ومتابعة التعديل.",
-        },
-        exportPdf: {
-          q: "هل يمكنني تصدير المنيو إلى PDF؟",
-          a: "نعم، يمكن توفير نسخة PDF للطباعة أو للاستخدام عند عدم توفر الإنترنت.",
-        },
-        editAfterPublishing: {
-          q: "هل يمكنني التعديل بعد النشر؟",
-          a: "نعم، يمكنك تعديل الأقسام والوجبات والأسعار ثم إعادة نشر النسخة الأحدث.",
-        },
+        stopSubscription: { q: "ماذا يحدث إذا أوقفت الاشتراك؟", a: "سيتوقف نشر المنيو للعامة، ويمكنك العودة لاحقاً وتجديد الاشتراك ومتابعة التعديل." },
+        exportPdf: { q: "هل يمكنني تصدير المنيو إلى PDF؟", a: "نعم، يمكن توفير نسخة PDF للطباعة أو للاستخدام عند عدم توفر الإنترنت." },
+        editAfterPublishing: { q: "هل يمكنني التعديل بعد النشر؟", a: "نعم، يمكنك تعديل الأقسام والوجبات والأسعار ثم إعادة نشر النسخة الأحدث." },
       },
     },
     howItWorksTitle: "كيف تصنع منيو مطعمك؟",
@@ -90,7 +92,6 @@ export const translations = {
     logoLabel: "لوجو (اختياري)",
     logoUploading: "جاري الرفع...",
     namePlaceholder: "اسم المطعم",
-    locPlaceholder: "الموقع (مثال: عكا، شارع البحر)",
     daysPlaceholder: "أيام الدوام",
     hoursPlaceholder: "ساعات العمل (اختياري)",
     phonePlaceholder: "رقم الهاتف",
@@ -105,7 +106,6 @@ export const translations = {
     templatesTitle: "اختر شكل المنيو",
     tplClassic: "كلاسيكي",
     tplAccordion: "قوائم منسدلة",
-    tplStory: "قصص تفاعلية",
     catNamePlaceholder: "اسم القسم",
     itemNamePlaceholder: "اسم الوجبة",
     itemDescPlaceholder: "التفاصيل...",
@@ -121,16 +121,36 @@ export const translations = {
     passwordPlaceholder: "كلمة المرور",
     loginBtn: "دخول إلى لوحة التحكم",
     loginLoading: "جاري التحقق...",
-    navMenus: "اكتشف المطاعم", 
-    navEditMenu: "تسجيل الدخول", 
-    privacyConsent: "أسمح بعرض مطعمي في صفحة 'اكتشف المطاعم' (اختياري)"
+    navEditMenu: "تسجيل الدخول"
   },
   he: {
-    alertLocation: "אנא הזן מיקום או בחר 'עסק ביתי' כדי להתחיל!",
+    alertLocation: "אנא הזן עיר ורחוב או בחר 'עסק ביתי' כדי להתחיל!",
+    restTypePlaceholder: "סוג מסעדה (לדוגמה: בית קפה, פאסט פוד...)",
+    menuLangLabel: "שפת תפריט מועדפת",
+    shortDescPlaceholder: "תיאור קצר למסעדה (לדוגמה: האוכל האיטלקי הכי טעים בעיר...)",
+    bgPicLabel: "תמונת רקע (אופציונלי)",
+    socialLinksLabel: "קישורי מדיה ומשלוחים",
+    haatLink: "קישור למסעדה ב-HAAT",
+    socialWhatsapp: "מספר וואטסאפ להזמנות",
+    socialInsta: "קישור לאינסטגרם",
+
+    // 🚀 מפתחות לעיר ורחוב
+    cityPlaceholder: "עיר / יישוב (לדוגמה: עכו)",
+    addressPlaceholder: "רחוב ומספר בית (לדוגמה: אנילביץ 9)",
+    
+    setupStep1Title: "פרטי מסעדה (חובה)",
+    setupStep1Desc: "השלם את פרטי ההתקשרות והמיקום",
+    setupNextHoursBtn: "הבא: שעות פעילות",
+    setupStep2Title: "שעות וימי פעילות",
+    setupStep2Desc: "מתי אתם מקבלים הזמנות?",
+    setupNextVisualBtn: "הבא: זהות חזותית ועיצוב",
+    setupStep3Title: "זהות חזותית ועיצוב",
+    setupStep3Desc: "העלה לוגו ובחר את עיצוב התפריט",
+    setupFinishBtn: "סיום והתחלת בניית התפריט ✨",
+
     trustSection: {
       phoneErrorExactly: "⚠️ מספר הטלפון חייב להכיל בדיוק 10 ספרות",
       homeBusinessLabel: "🏠 עסק ביתי (ללא כתובת ספציפית)",
-      locExample: "כתובת — לדוגמה: אנילביץ 9, עכו",
       uploadLogoLabel: "העלה לוגו",
       title: "התחל בביטחון",
       subtitle: "כל מה שצריך כדי להשיק את תפריט המסעדה שלך בקלות: מנוי גמיש, תמיכה מהירה ותשלום מאובטח.",
@@ -138,41 +158,18 @@ export const translations = {
       faqSubtitle: "תשובות קצרות וברורות לשאלות החשובות ביותר.",
       supportNote: "יש עדיין משהו שלא ברור? שלחו לנו הודעה ב-WhatsApp ונשמח לעזור.",
       cards: {
-        cancelAnytime: {
-          title: "ביטול בכל עת",
-          desc: "מנוי חודשי גמיש שאפשר להפסיק מתי שרוצים.",
-        },
-        whatsappSupport: {
-          title: "תמיכה ב-WhatsApp",
-          desc: "אנחנו משתדלים להשיב לכל פנייה בתוך עד 12 שעות.",
-        },
-        usedByRestaurants: {
-          title: "בנוי למסעדות",
-          desc: "מתאים למסעדות שרוצות תפריט דיגיטלי פשוט וקל לניהול.",
-        },
-        securePayment: {
-          title: "תשלום מאובטח",
-          desc: "אמצעי תשלום בטוחים ואמינים לחוויית מנוי נוחה וברורה.",
-        },
+        cancelAnytime: { title: "ביטול בכל עת", desc: "מנוי חודשי גמיש שאפשר להפסיק מתי שרוצים." },
+        whatsappSupport: { title: "תמיכה ב-WhatsApp", desc: "אנחנו משתדלים להשיב לכל פנייה בתוך עד 12 שעות." },
+        usedByRestaurants: { title: "בנוי למסעדות", desc: "מתאים למסעדות שרוצות תפריט דיגיטלי פשוט וקל לניהול." },
+        securePayment: { title: "תשלום מאובטח", desc: "אמצעי תשלום בטוחים ואמינים לחוויית מנוי נוחה וברורה." },
       },
       faq: {
-        stopSubscription: {
-          q: "מה קורה אם אני מפסיק את המנוי?",
-          a: "התפריט יפסיק להיות זמין לציבור, ותוכלו לחזור בהמשך, לחדש את המנוי ולהמשיך לערוך.",
-        },
-        exportPdf: {
-          q: "אפשר לייצא את התפריט ל-PDF?",
-          a: "כן, אפשר לספק גרסת PDF להדפסה או לשימוש כשאין חיבור לאינטרנט.",
-        },
-        editAfterPublishing: {
-          q: "אפשר לערוך אחרי הפרסום?",
-          a: "כן, אפשר לעדכן מנות, מחירים וקטגוריות ואז לפרסם מחדש את הגרסה המעודכנת.",
-        },
+        stopSubscription: { q: "מה קורה אם אני מפסיק את המנוי?", a: "התפריט יפסיק להיות זמין לציבור, ותוכלו לחזור בהמשך, לחדש את המנוי ולהמשיך לערוך." },
+        exportPdf: { q: "אפשר לייצא את התפריט ל-PDF?", a: "כן, אפשר לספק גרסת PDF להדפסה או לשימוש כשאין חיבור לאינטרנט." },
+        editAfterPublishing: { q: "אפשר לערוך אחרי הפרסום?", a: "כן, אפשר לעדכן מנות, מחירים וקטגוריות ואז לפרסם מחדש את הגרסה המעודכנת." },
       },
     },
-    navMenus: "גלה מסעדות",
     navEditMenu: "התחברות",
-    privacyConsent: "אני מאשר להציג את המסעדה שלי בעמוד 'גלה מסעדות' (אופציונלי)",
     howItWorksTitle: "איך זה עובד?",
     step1Title: "עיצוב בסיסי",
     step1Desc: "הזן את פרטי המסעדה שלך, בחר את צבעי המותג והעלה את הלוגו שלך.",
@@ -219,7 +216,6 @@ export const translations = {
     logoLabel: "לוגו (אופציונלי)",
     logoUploading: "מעלה...",
     namePlaceholder: "שם המסעדה",
-    locPlaceholder: "מיקום",
     daysPlaceholder: "ימי פעילות",
     hoursPlaceholder: "שעות פעילות",
     phonePlaceholder: "מספר טלפון",
@@ -234,7 +230,6 @@ export const translations = {
     templatesTitle: "בחר עיצוב לתפריט",
     tplClassic: "קלאסי",
     tplAccordion: "תפריט נפתח",
-    tplStory: "סיפורים",
     catNamePlaceholder: "שם הקטגוריה",
     itemNamePlaceholder: "שם המנה",
     itemDescPlaceholder: "פרטים ומרכיבים...",
@@ -252,11 +247,33 @@ export const translations = {
     loginLoading: "מאמת..."
   },
   en: {
-    alertLocation: "Please enter a location or select 'Home Business' to start!",
+    alertLocation: "Please enter city and street or select 'Home Business' to start!",
+    restTypePlaceholder: "Restaurant Type (e.g. Cafe, Fast Food...)",
+    menuLangLabel: "Main Menu Language",
+    shortDescPlaceholder: "Short description to attract customers...",
+    bgPicLabel: "Cover Photo (Optional)",
+    socialLinksLabel: "Social & Delivery Links",
+    haatLink: "HAAT Link",
+    socialWhatsapp: "WhatsApp Number for Orders",
+    socialInsta: "Instagram Link",
+
+    // 🚀 City & Address Keys
+    cityPlaceholder: "City (e.g., Acre)",
+    addressPlaceholder: "Street & Number (e.g., 9th Ave)",
+
+    setupStep1Title: "Restaurant Details (Required)",
+    setupStep1Desc: "Complete your contact & location details",
+    setupNextHoursBtn: "Next: Working Hours",
+    setupStep2Title: "Working Hours",
+    setupStep2Desc: "When do you accept orders?",
+    setupNextVisualBtn: "Next: Visual Identity & Layout",
+    setupStep3Title: "Visual Identity & Layout",
+    setupStep3Desc: "Upload logo and choose layout",
+    setupFinishBtn: "Finish & Start Building Menu ✨",
+
     trustSection: {
       phoneErrorExactly: "⚠️ Phone number must be exactly 10 digits",
       homeBusinessLabel: "🏠 Home Business (No specific address)",
-      locExample: "Address — e.g., 5th Ave, NY",
       uploadLogoLabel: "Upload Logo",
       title: "Start with confidence",
       subtitle: "Everything you need to launch your restaurant menu easily: flexible subscription, fast support, and secure payment.",
@@ -264,41 +281,18 @@ export const translations = {
       faqSubtitle: "Short and clear answers to the most important questions.",
       supportNote: "Is there still something unclear? Send us a message on WhatsApp and we’ll be happy to help.",
       cards: {
-        cancelAnytime: {
-          title: "Cancel anytime",
-          desc: "A flexible monthly subscription you can stop whenever you want.",
-        },
-        whatsappSupport: {
-          title: "WhatsApp support",
-          desc: "We reply to all inquiries within 12 hours at most.",
-        },
-        usedByRestaurants: {
-          title: "Built for restaurants",
-          desc: "Perfect for restaurants that want a simple and easy-to-manage digital menu.",
-        },
-        securePayment: {
-          title: "Secure payment",
-          desc: "Safe and reliable payment methods for a smooth subscription experience.",
-        },
+        cancelAnytime: { title: "Cancel anytime", desc: "A flexible monthly subscription you can stop whenever you want." },
+        whatsappSupport: { title: "WhatsApp support", desc: "We reply to all inquiries within 12 hours at most." },
+        usedByRestaurants: { title: "Built for restaurants", desc: "Perfect for restaurants that want a simple and easy-to-manage digital menu." },
+        securePayment: { title: "Secure payment", desc: "Safe and reliable payment methods for a smooth subscription experience." },
       },
       faq: {
-        stopSubscription: {
-          q: "What happens if I stop my subscription?",
-          a: "Your menu will no longer stay publicly published, but you can come back later, renew your subscription, and continue editing.",
-        },
-        exportPdf: {
-          q: "Can I export the menu to PDF?",
-          a: "Yes, a PDF version can be provided for printing or for use when internet access is unavailable.",
-        },
-        editAfterPublishing: {
-          q: "Can I edit after publishing?",
-          a: "Yes, you can update items, prices, and categories, then republish the latest version.",
-        },
+        stopSubscription: { q: "What happens if I stop my subscription?", a: "Your menu will no longer stay publicly published, but you can come back later, renew your subscription, and continue editing." },
+        exportPdf: { q: "Can I export the menu to PDF?", a: "Yes, a PDF version can be provided for printing or for use when internet access is unavailable." },
+        editAfterPublishing: { q: "Can I edit after publishing?", a: "Yes, you can update items, prices, and categories, then republish the latest version." },
       },
     },
-    navMenus: "Discover Restaurants",
     navEditMenu: "Member Login",
-    privacyConsent: "I agree to showcase my menu on the 'Discover' page (Optional)",
     howItWorksTitle: "How it works?",
     step1Title: "Basic Design",
     step1Desc: "Enter your restaurant details, choose your brand colors, and upload your logo.",
@@ -346,7 +340,6 @@ export const translations = {
     logoLabel: "Logo (Optional)",
     logoUploading: "Uploading...",
     namePlaceholder: "Restaurant Name",
-    locPlaceholder: "Location",
     daysPlaceholder: "Opening Days",
     hoursPlaceholder: "Opening Hours",
     phonePlaceholder: "Phone Number",
@@ -361,7 +354,6 @@ export const translations = {
     templatesTitle: "Choose Menu Design",
     tplClassic: "Classic",
     tplAccordion: "Accordion",
-    tplStory: "Stories",
     catNamePlaceholder: "Category Name",
     itemNamePlaceholder: "Dish Name",
     itemDescPlaceholder: "Details...",

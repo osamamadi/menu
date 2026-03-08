@@ -1,3 +1,4 @@
+// models/Menu.ts
 import mongoose from 'mongoose';
 
 const MenuSchema = new mongoose.Schema({
@@ -6,22 +7,26 @@ const MenuSchema = new mongoose.Schema({
     ref: 'User',
     required: true
   },
-  // 🚀 هون ضفنا الـ slug عشان Mongoose يتعرف عليه وما يمسحه
   slug: {
     type: String,
     unique: true
   },
-  // 🚀 إضافة حقل الخصوصية (الافتراضي: مخفي)
-  isPublic: {
-    type: Boolean,
-    default: false
-  },
   restaurantName: { type: String, required: true },
-  location: String,
+  restaurantType: String, 
+  menuLanguage: String, 
+  city: String, // 🚀 الحقل الجديد
+  address: String, // 🚀 الحقل الجديد
   openingDays: String,
   openingHours: String,
   phone: String,
   logo: String,
+  backgroundPic: String, 
+  shortDescription: String, 
+  socials: {               
+    haat: String,
+    whatsapp: String,
+    insta: String
+  },
   template: String,
   theme: {
     primary: String,

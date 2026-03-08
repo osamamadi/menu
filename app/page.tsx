@@ -1,3 +1,4 @@
+// app/page.tsx
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
@@ -57,17 +58,23 @@ export default function LandingPage() {
   const direction = lang === 'en' ? 'ltr' : 'rtl';
 
   const [uploadingLogo, setUploadingLogo] = useState(false);
+  
   const [info, setInfo] = useState({
     restaurantName: '',
-    location: '',
-    openingDays: '',
-    openingHours: '',
-    phone: '',
-    logo: '',
+    restaurantType: '', 
+    menuLanguage: lang, 
+    location: '',       
+    openingDays: '',    
+    openingHours: '',   
+    phone: '',          
+    logo: '',           
     template: 'classic',
-    theme: { primary: '#203c25', light: '#f4f1ea' },
-    isPublic: false
+    theme: { primary: '#203c25', light: '#f4f1ea' }
   });
+
+  useEffect(() => {
+    setInfo(prev => ({ ...prev, menuLanguage: lang }));
+  }, [lang]);
 
   const scrollToForm = () => {
     formRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -75,21 +82,10 @@ export default function LandingPage() {
 
   const handleContinue = () => {
     if (!info.restaurantName || info.restaurantName.trim() === '') {
-      alert(t.alertName);
+      alert(t.alertName || "الرجاء إدخال اسم المطعم للبدء!");
       return;
     }
     
-    if (!info.phone || info.phone.trim() === '') {
-      alert(t.alertPhone); 
-      return;
-    }
-
-    // 🚀 الفحص الجديد للموقع (إجباري)
-    if (!info.location || info.location.trim() === '') {
-      alert(t.alertLocation);
-      return;
-    }
-
     sessionStorage.setItem('menuDraftInfo', JSON.stringify(info));
     router.push('/builder');
   };
