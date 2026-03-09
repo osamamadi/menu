@@ -1,4 +1,3 @@
-// models/Menu.ts
 import mongoose from 'mongoose';
 
 const MenuSchema = new mongoose.Schema({
@@ -20,9 +19,9 @@ const MenuSchema = new mongoose.Schema({
   openingHours: String,
   phone: String,
   logo: String,
-  backgroundPic: String, 
-  shortDescription: String, 
-  socials: {               
+  backgroundPic: String, // 🚀 صورة الغلاف
+  shortDescription: String, // 🚀 الوصف القصير
+  socials: {               // 🚀 روابط التواصل
     haat: String,
     whatsapp: String,
     insta: String

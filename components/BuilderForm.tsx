@@ -1,4 +1,3 @@
-// components/BuilderForm.tsx
 "use client";
 
 import { useState } from "react";
@@ -6,7 +5,7 @@ import { FastAverageColor } from 'fast-average-color';
 import RestaurantSettings from "./builder/RestaurantSettings";
 import MenuEditor from "./builder/MenuEditor";
 
-export default function BuilderForm({ data, setData, t }: any) {
+export default function BuilderForm({ data, setData, t, currentStep, setCurrentStep }: any) {
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingBg, setUploadingBg] = useState(false); 
   const [uploadingImage, setUploadingImage] = useState<{ c: number; i: number } | null>(null);
@@ -149,7 +148,17 @@ export default function BuilderForm({ data, setData, t }: any) {
 
   return (
     <div className="space-y-8 font-sans">
-      <RestaurantSettings data={data} updateField={updateField} handleFileUpload={handleFileUpload} uploadingLogo={uploadingLogo} uploadingBg={uploadingBg} t={t} />
+      <RestaurantSettings 
+        data={data} 
+        updateField={updateField} 
+        handleFileUpload={handleFileUpload} 
+        uploadingLogo={uploadingLogo} 
+        uploadingBg={uploadingBg} 
+        t={t} 
+        openSection={currentStep} // 🚀 تم تمرير الـ State من الأب
+        setOpenSection={setCurrentStep} // 🚀 للتحكم بالشريط
+      />
+      
       <MenuEditor 
         data={data} 
         updateField={updateField} 

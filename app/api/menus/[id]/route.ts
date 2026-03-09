@@ -1,11 +1,11 @@
-import { NextResponse, NextRequest } from 'next/server'; // 🚀 استيراد NextRequest
+import { NextResponse, NextRequest } from 'next/server'; 
 import dbConnect from '@/lib/db';
 import Menu from '@/lib/models/Menu';
+
 import { verify } from 'jsonwebtoken';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key_menu_builder_2026';
 
-// 🚀 استخدام NextRequest
 export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   try {
     await dbConnect();
@@ -29,12 +29,10 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
   }
 }
 
-// 🚀 استخدام NextRequest
 export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   try {
     await dbConnect();
 
-    // 🚀 قراءة الكوكي باستخدام NextRequest لتجنب خطأ الـ get
     const token = req.cookies.get('auth_token')?.value;
 
     if (!token) {
@@ -54,13 +52,16 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
     const id = params.id;
     const body = await req.json();
     
+    // 🚀 تنظيف البيانات قبل التحديث: مسح أي حقل قديم غير مستخدم كـ isPublic أو location
+    if (body.isPublic !== undefined) delete body.isPublic;
+    if (body.location !== undefined) delete body.location;
+    
     const encodedId = encodeURIComponent(id);
     const decodedId = decodeURIComponent(id);
 
-    // 🚀 التحديث بدون استخدام $and لتجنب الخطأ، دمجنا الشروط مباشرة
     const updatedMenu = await Menu.findOneAndUpdate(
       {
-        userId: userId, // 🔒 الشرط الحديدي: المطعم يجب أن يخص هذا المستخدم
+        userId: userId, 
         $or: [
           { _id: id.match(/^[0-9a-fA-F]{24}$/) ? id : null }, 
           { slug: id },
@@ -68,8 +69,8 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
           { slug: decodedId }
         ]
       },
-      body,
-      { new: true } 
+      { $set: body }, // 🚀 استخدام $set لضمان تحديث الحقول الجديدة (city, address, socials, إلخ) بسلاسة
+      { new: true, runValidators: true } 
     );
     
     if (!updatedMenu) {

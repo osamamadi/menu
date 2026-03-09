@@ -39,8 +39,9 @@ export default function BuilderPage() {
     restaurantName: '',
     restaurantType: '', 
     menuLanguage: 'ar', 
-    city: '', // 🚀 بدلاً من location
-    address: '', // 🚀 الحقل الجديد
+    city: '', 
+    address: '', 
+    isHomeBusiness: false,
     openingDays: '',
     openingDaysIndices: [] as number[],
     openingHours: '',
@@ -64,8 +65,12 @@ export default function BuilderPage() {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [publishedLink, setPublishedLink] = useState('');
-
   const [isChecking, setIsChecking] = useState(true);
+
+  const [currentStep, setCurrentStep] = useState<number>(1); 
+  
+  // 🚀 حالة إظهار/إخفاء نسبة التقدم
+  const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
     const draft = sessionStorage.getItem('menuDraftInfo');
@@ -125,6 +130,49 @@ export default function BuilderPage() {
     }
   };
 
+  const calculateProgress = () => {
+    let p = 0;
+    
+    if (menuData.restaurantName?.trim()) p += 10;
+    if (menuData.restaurantType?.trim()) p += 5;
+    const phoneDigits = (menuData.phone || '').match(/\d/g)?.length || 0;
+    if (phoneDigits === 10) p += 10;
+    if (menuData.isHomeBusiness || (menuData.city?.trim() && menuData.address?.trim())) p += 5;
+    
+    if (menuData.shortDescription?.trim()) p += 5;
+    if (menuData.openingDaysIndices?.length > 0) p += 5;
+    if (menuData.openingHours?.trim()) p += 5;
+    if (menuData.socials?.haat || menuData.socials?.whatsapp || menuData.socials?.insta) p += 5;
+
+    if (menuData.logo) p += 10;
+    if (menuData.backgroundPic) p += 10;
+
+    const hasCategoryTitle = menuData.categories?.some((c: any) => c.title?.trim());
+    if (hasCategoryTitle) p += 10;
+
+    const hasItemName = menuData.categories?.some((c: any) => c.items?.some((i: any) => i.name?.trim()));
+    if (hasItemName) p += 10;
+
+    const hasItemPrice = menuData.categories?.some((c: any) => c.items?.some((i: any) => i.price && i.price !== '0'));
+    if (hasItemPrice) p += 10;
+
+    return Math.min(100, p);
+  };
+
+  const progressPercentage = calculateProgress();
+
+  // 🚀 مراقبة التغييرات في التقدم لإظهار النسبة المئوية لمدة 4 ثوانٍ
+  useEffect(() => {
+    if (isChecking) return;
+    
+    setShowTooltip(true);
+    const timer = setTimeout(() => {
+      setShowTooltip(false);
+    }, 2500);
+
+    return () => clearTimeout(timer);
+  }, [progressPercentage, isChecking]);
+
   if (isChecking) {
     return <div className="min-h-screen flex items-center justify-center bg-[#fdfbf7] font-black text-xl text-[#203c25] animate-pulse">جاري التجهيز... ⏳</div>;
   }
@@ -133,7 +181,31 @@ export default function BuilderPage() {
     <main dir={direction} className="flex flex-col min-h-screen bg-[#fdfbf7] font-sans selection:bg-[#d8cbb8]">
       <NavBar t={t} lang={lang} setLang={handleLangChange} />
       
-      <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-6 relative pb-24">
+      {/* 🚀 شريط التقدم بدون overflow-hidden ليسمح بظهور الـ Tooltip */}
+      <div className="w-full bg-[#e8e2d2] h-3 sm:h-4 sticky top-0 z-40 shadow-inner overflow-visible">
+        <div 
+          className="h-full bg-gradient-to-r from-[#203c25] via-[#3a6b43] to-[#203c25] transition-all duration-700 ease-out relative flex items-center justify-end"
+          style={{ width: `${progressPercentage}%` }}
+        >
+          {/* 🚀 النقطة المضيئة والمربع المنبثق (Tooltip) */}
+          <div className="relative flex flex-col items-center justify-center transform rtl:-translate-x-1/2 ltr:translate-x-1/2 z-50">
+            
+            {/* النقطة */}
+            <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full shadow-[0_0_15px_rgba(32,60,37,0.9)] border-[4px] sm:border-[5px] border-[#203c25]"></div>
+            
+            {/* المربع الذي يظهر النسبة المئوية */}
+            <div className={`absolute top-full mt-2 sm:mt-2.5 bg-[#203c25] text-white text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-md shadow-lg transition-all duration-500 flex items-center justify-center min-w-[40px] ${showTooltip ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'}`}>
+              {progressPercentage}%
+              
+              {/* المثلث الصغير الذي يربط المربع بالنقطة */}
+              <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[5px] border-r-[5px] border-b-[6px] border-transparent border-b-[#203c25]"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-4 relative pb-24">
         <div className="grid grid-cols-1 gap-8">
           {showPreview ? (
             <div className="border-4 border-[#203c25] rounded-[3rem] overflow-hidden shadow-2xl bg-white min-h-[700px] relative animate-fade-in max-w-md mx-auto w-full">
@@ -142,8 +214,14 @@ export default function BuilderPage() {
               {menuData.template === 'accordion' && <AccordionTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
             </div>
           ) : (
-            <div className="max-w-3xl mx-auto w-full animate-fade-in">
-              <BuilderForm data={menuData} setData={setMenuData} t={t} />
+            <div className="max-w-3xl mx-auto w-full animate-fade-in mt-4">
+              <BuilderForm 
+                data={menuData} 
+                setData={setMenuData} 
+                t={t} 
+                currentStep={currentStep} 
+                setCurrentStep={setCurrentStep} 
+              />
             </div>
           )}
         </div>
@@ -157,7 +235,7 @@ export default function BuilderPage() {
             onClick={() => setShowPreview(!showPreview)} 
             className="flex-1 bg-[#f4f1ea] text-[#203c25] font-black py-4 rounded-2xl text-lg sm:text-xl hover:bg-[#d8cbb8] transition-all flex items-center justify-center gap-2 border-2 border-[#203c25]"
           >
-            {showPreview ? (lang === 'en' ? "Edit Menu" : lang === 'he' ? "ערוך תפריט" : "תعديل המניו") : (lang === 'en' ? "Preview 📱" : lang === 'he' ? "תצוגה 📱" : "معاينة 📱")}
+            {showPreview ? (lang === 'en' ? "Edit Menu" : lang === 'he' ? "ערוך תפריט" : "تعديل المنيو") : (lang === 'en' ? "Preview 📱" : lang === 'he' ? "תצוגה 📱" : "معاينة 📱")}
           </button>
 
           <button 

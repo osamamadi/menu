@@ -1,10 +1,13 @@
 "use client";
 
 import { Camera, Image as ImageIcon } from "lucide-react";
+// 🚀 استيراد مكون اختيار القالب لدمجه هنا
+import TemplateSelector from './TemplateSelector';
 
-export default function RestaurantVisualFields({ data, handleFileUpload, uploadingLogo, uploadingBg, t }: any) {
+export default function RestaurantVisualFields({ data, updateField, handleFileUpload, uploadingLogo, uploadingBg, t }: any) {
   return (
-    <div className="w-full max-w-lg mx-auto bg-white rounded-[2rem] border border-[#eee9df] shadow-sm overflow-hidden relative">
+    // 🚀 كبرنا عرض المربع (max-w-2xl) ليستوعب القوالب بشكل مريح
+    <div className="w-full max-w-2xl mx-auto bg-white rounded-[2rem] border border-[#eee9df] shadow-sm overflow-hidden relative">
       
       {/* 1. صورة الغلاف (Background) */}
       <div className="relative w-full h-40 sm:h-48 bg-[#fdfbf7] flex flex-col items-center justify-center cursor-pointer group transition-all">
@@ -36,7 +39,7 @@ export default function RestaurantVisualFields({ data, handleFileUpload, uploadi
       </div>
 
       {/* 2. اللوجو (الذي يطفو فوق الغلاف) */}
-      <div className="relative flex justify-center -mt-12 sm:-mt-16 pb-8">
+      <div className="relative flex justify-center -mt-12 sm:-mt-16 pb-6">
         <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white bg-white shadow-md flex items-center justify-center overflow-hidden group cursor-pointer hover:border-[#203c25] transition-all z-20">
           <input 
             type="file" 
@@ -63,6 +66,18 @@ export default function RestaurantVisualFields({ data, handleFileUpload, uploadi
             </div>
           )}
         </div>
+      </div>
+
+      {/* 🚀 3. دمج قسم اختيار القالب هنا تحت الصور مباشرة داخل نفس الكارد */}
+      <div className="pt-2 pb-4">
+        <div className="flex items-center justify-center gap-2 mb-6">
+          <span className="h-px bg-[#eee9df] w-16 sm:w-24"></span>
+          <h3 className="font-black text-sm text-gray-400 uppercase tracking-widest">{t.templatesTitle || 'اختر شكل المنيو'}</h3>
+          <span className="h-px bg-[#eee9df] w-16 sm:w-24"></span>
+        </div>
+        
+        {/* تمرير خصائص updateField للمكون */}
+        <TemplateSelector template={data.template} updateField={updateField} t={t} />
       </div>
 
     </div>

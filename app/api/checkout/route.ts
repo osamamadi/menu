@@ -10,8 +10,6 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { restaurantName, phone } = body;
 
-    // 🚀 الحل الجذري: نأخذ رابط الموقع من الـ Headers أو من متغير بيئة
-    // إذا كنت بالـ Local رح يكون localhost، وإذا على Vercel رح يأخذ رابط الموقع الحقيقي
     const origin = req.headers.get('origin') || process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 
     const session = await stripe.checkout.sessions.create({
@@ -33,7 +31,6 @@ export async function POST(req: Request) {
           quantity: 1,
         },
       ],
-      // 🚀 استبدلنا الهارد كود بمتغير الـ origin
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/builder`,
       

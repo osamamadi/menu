@@ -16,7 +16,8 @@ export default function RestaurantForm({ t, info, setInfo, handleContinue, formR
               placeholder={t.namePlaceholder || "اسم المطعم"}
               value={info.restaurantName || ''}
               onChange={(e) => setInfo({ ...info, restaurantName: e.target.value })}
-              className="w-full p-4 ps-8 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500"
+              // 🚀 إزالة dir="auto" وإضافة text-start
+              className="w-full p-4 ps-8 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500 text-start"
             />
           </div>
 
@@ -27,17 +28,18 @@ export default function RestaurantForm({ t, info, setInfo, handleContinue, formR
               placeholder={t.restTypePlaceholder || "نوع المطعم (مثال: مقهى، إيطالي...)"}
               value={info.restaurantType || ''}
               onChange={(e) => setInfo({ ...info, restaurantType: e.target.value })}
-              className="w-full p-4 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500"
+              // 🚀 إزالة dir="auto" وإضافة text-start
+              className="w-full p-4 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500 text-start"
             />
           </div>
 
           {/* 3. لغة المنيو */}
           <div className="w-full">
-            <label className="block text-sm font-bold text-gray-700 mb-2 px-1">{t.menuLangLabel || "لغة المنيو الأساسية"}</label>
+            <label className="block text-sm font-bold text-gray-700 mb-2 px-1 text-start">{t.menuLangLabel || "لغة المنيو الأساسية"}</label>
             <select
               value={info.menuLanguage || 'ar'}
               onChange={(e) => setInfo({ ...info, menuLanguage: e.target.value })}
-              className="w-full p-4 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold appearance-none cursor-pointer"
+              className="w-full p-4 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold appearance-none cursor-pointer text-start"
             >
               <option value="ar">العربية (Arabic)</option>
               <option value="he">עברית (Hebrew)</option>

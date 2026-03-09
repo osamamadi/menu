@@ -40,6 +40,7 @@ export default function RestaurantInfoFields({ data, updateField, t }: any) {
             value={data.phone || ''} 
             onChange={(e) => handlePhoneChange(e.target.value)}
             onBlur={() => setPhoneError(data.phone && countDigits(data.phone) !== 10)}
+            // 🚀 تثبيت اتجاه النص الصحيح للأرقام
             className={`w-full p-4 rtl:pr-8 ltr:pl-8 rounded-2xl bg-[#fdfbf7] border transition-all outline-none text-black font-bold placeholder-gray-500 rtl:text-right ltr:text-left ${phoneError ? 'border-red-400 bg-red-50' : 'border-[#eee9df] focus:bg-white focus:border-[#203c25]'}`} 
             dir="ltr"
           />
@@ -63,7 +64,8 @@ export default function RestaurantInfoFields({ data, updateField, t }: any) {
                 placeholder={t.cityPlaceholder || 'المدينة (مثال: עכו)'} 
                 value={data.city || ''} 
                 onChange={(e) => updateField('city', e.target.value)}
-                className="w-full p-4 ps-8 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500" 
+                // 🚀 إزالة dir="auto" وإضافة text-start
+                className="w-full p-4 ps-8 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500 text-start" 
               />
             </div>
             <div className="relative flex-[2]">
@@ -73,7 +75,8 @@ export default function RestaurantInfoFields({ data, updateField, t }: any) {
                 placeholder={t.addressPlaceholder || 'الشارع ورقم المبنى (مثال: אנילביץ 9)'} 
                 value={data.address || ''} 
                 onChange={(e) => updateField('address', e.target.value)}
-                className="w-full p-4 ps-8 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500" 
+                // 🚀 إزالة dir="auto" وإضافة text-start
+                className="w-full p-4 ps-8 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500 text-start" 
               />
             </div>
           </div>
@@ -87,7 +90,8 @@ export default function RestaurantInfoFields({ data, updateField, t }: any) {
           value={data.shortDescription || ''}
           onChange={(e) => updateField('shortDescription', e.target.value)}
           rows={2}
-          className="w-full p-4 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-400 resize-none custom-scrollbar" 
+          // 🚀 إزالة dir="auto" وإضافة text-start
+          className="w-full p-4 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-400 resize-none custom-scrollbar text-start" 
         />
       </div>
 
@@ -97,6 +101,7 @@ export default function RestaurantInfoFields({ data, updateField, t }: any) {
         
         <div className="flex items-center bg-[#fdfbf7] border border-[#eee9df] rounded-xl overflow-hidden focus-within:border-[#203c25] transition-colors">
           <span className="px-4 text-xl">🛵</span>
+          {/* 🚀 الروابط دائماً ltr ولكن محاذاتها تتغير بناءً على اللغة rtl:text-right ltr:text-left */}
           <input type="url" placeholder={t.haatLink || 'رابط HAAT'} value={data.socials?.haat || ''} onChange={(e) => updateSocial('haat', e.target.value)} className="w-full p-3 bg-transparent outline-none font-bold text-gray-800 placeholder-gray-400 rtl:text-right ltr:text-left" dir="ltr"/>
         </div>
         

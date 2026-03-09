@@ -6,7 +6,6 @@ import NavBar from '@/components/landing/NavBar';
 import Footer from '@/components/landing/Footer';
 import { translations } from '@/lib/translations';
 
-// 🚀 تم حذف StoryTemplate من هنا نهائياً
 import ClassicTemplate from '@/components/templates/ClassicTemplate';
 import AccordionTemplate from '@/components/templates/AccordionTemplate';
 
@@ -38,22 +37,23 @@ export default function EditMenuPage() {
   const [isAuthorized, setIsAuthorized] = useState(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true); 
 
+  // 🚀 أضفنا حالة الـ Step هنا لحل مشكلة الـ Crash
+  // القيمة 0 تعني أن الأقسام العلوية ستكون مغلقة افتراضياً في صفحة التعديل لراحة المستخدم
+  const [currentStep, setCurrentStep] = useState<number>(0); 
+
   // 🚀 الحماية الصارمة للمسار: الطرد الفوري قبل رسم أي كود
   useEffect(() => {
     if (!id) return;
     
-    // فحص الجلسة المؤقتة
     const isAuth = sessionStorage.getItem('isMenuAuthorized');
     const authId = sessionStorage.getItem('authorizedMenuId');
     const authSlug = sessionStorage.getItem('authorizedMenuSlug');
     
-    // إذا ما في جلسة مسجلة أو الرابط ما بطابق المطعم المسموح
     if (isAuth !== 'true' || (authId !== id && authSlug !== id)) {
       router.replace('/login');
       return; 
     }
     
-    // اجتياز الفحص بنجاح
     setIsAuthorized(true);
     setIsCheckingAuth(false);
   }, [id, router]);
@@ -111,7 +111,6 @@ export default function EditMenuPage() {
     <main dir={direction} className="flex flex-col min-h-screen bg-[#fdfbf7] font-sans selection:bg-[#d8cbb8]">
       <NavBar t={t} lang={lang} setLang={setLang} />
       
-      {/* 🚀 إزالة الهيدر القديم وتعديل الـ Padding ليتناسب مع البار السفلي */}
       <div className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-8 mt-6 relative pb-24">
         
         <div className="grid grid-cols-1 gap-8">
@@ -122,7 +121,6 @@ export default function EditMenuPage() {
               </div>
               {menuData.template === 'classic' && <ClassicTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
               {menuData.template === 'accordion' && <AccordionTemplate menu={menuData} theme={menuData.theme} setSelectedItem={() => {}} />}
-              {/* 🚀 تم حذف StoryTemplate من هنا أيضاً */}
             </div>
           ) : (
             <div className="max-w-3xl mx-auto w-full animate-fade-in">
@@ -130,6 +128,8 @@ export default function EditMenuPage() {
                 data={menuData} 
                 setData={setMenuData} 
                 t={t} 
+                currentStep={currentStep}         // 🚀 تمرير الحالة هنا
+                setCurrentStep={setCurrentStep}   // 🚀 وتمرير دالة التحديث هنا
               />
             </div>
           )}

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from 'react';
+import { useRef } from 'react';
 import {
   Info,
   Clock3,
@@ -10,11 +10,9 @@ import {
 import RestaurantInfoFields, { countDigits } from './RestaurantInfoFields';
 import RestaurantHoursFields from './RestaurantHoursFields';
 import RestaurantVisualFields from './RestaurantVisualFields';
-import TemplateSelector from './TemplateSelector';
 
-export default function RestaurantSettings({ data, updateField, handleFileUpload, uploadingLogo, uploadingBg, t }: any) {
-  // 1 = معلومات، 2 = ساعات، 3 = تصميم، 0 = كل شيء مغلق (تم الإكمال)
-  const [openSection, setOpenSection] = useState<number>(1);
+export default function RestaurantSettings({ data, updateField, handleFileUpload, uploadingLogo, uploadingBg, t, openSection, setOpenSection }: any) {
+  // 🚀 أزلنا الـ useState الداخلي، واستخدمنا openSection و setOpenSection القادمين من BuilderForm
   
   const infoSectionRef = useRef<HTMLDivElement>(null);
   const hoursSectionRef = useRef<HTMLDivElement>(null);
@@ -128,7 +126,7 @@ export default function RestaurantSettings({ data, updateField, handleFileUpload
         </div>
       </div>
 
-      {/* 🚀 القسم الثالث: الهوية البصرية والقالب */}
+      {/* 🚀 القسم الثالث: الهوية البصرية والقالب المدمج معها */}
       <div 
         ref={visualSectionRef} 
         className={`scroll-mt-24 bg-white rounded-[2.5rem] shadow-sm border overflow-hidden transition-all duration-500 ${openSection === 3 ? 'border-[#203c25] ring-4 ring-[#203c25]/10' : 'border-[#eee9df] hover:border-[#d8cbb8]'}`}
@@ -158,13 +156,16 @@ export default function RestaurantSettings({ data, updateField, handleFileUpload
 
         <div className={`transition-all duration-500 ease-in-out ${openSection === 3 ? 'max-h-[2500px] opacity-100 p-6 pt-0 bg-[#fdfbf7]' : 'max-h-0 opacity-0 overflow-hidden'}`}>
           <div className="pt-4 border-t border-[#eee9df]">
-            <RestaurantVisualFields data={data} handleFileUpload={(e: any, type: 'logo' | 'background') => handleFileUpload(e, type)} uploadingLogo={uploadingLogo} uploadingBg={uploadingBg} t={t} />
-
-            <div className="mt-8 pt-8 border-t border-[#eee9df]">
-              <h3 className="font-black text-lg text-[#203c25] mb-4">{t.templatesTitle}</h3>
-              <TemplateSelector template={data.template} updateField={updateField} t={t} />
-            </div>
             
+            <RestaurantVisualFields 
+              data={data} 
+              updateField={updateField} 
+              handleFileUpload={(e: any, type: 'logo' | 'background') => handleFileUpload(e, type)} 
+              uploadingLogo={uploadingLogo} 
+              uploadingBg={uploadingBg} 
+              t={t} 
+            />
+
             <button onClick={handleFinish} className="w-full mt-8 bg-[#203c25] text-white font-black py-4 rounded-xl hover:bg-[#152718] transition-all shadow-lg shadow-[#203c25]/20 hover:scale-[1.02] active:scale-95">
               {t.setupFinishBtn}
             </button>
