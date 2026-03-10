@@ -11,7 +11,6 @@ export const translations = {
     socialWhatsapp: "رقم الواتساب للطلبات (مثال: 972500000000+)",
     socialInsta: "رابط حساب الإنستغرام",
     
-    // 🚀 مفاتيح العناوين الجديدة
     cityPlaceholder: "المدينة / البلدة (مثال: عكا)",
     addressPlaceholder: "الشارع ورقم المبنى (مثال: شارع البحر 9)",
     
@@ -42,7 +41,8 @@ export const translations = {
       },
       faq: {
         stopSubscription: { q: "ماذا يحدث إذا أوقفت الاشتراك؟", a: "سيتوقف نشر المنيو للعامة، ويمكنك العودة لاحقاً وتجديد الاشتراك ومتابعة التعديل." },
-        exportPdf: { q: "هل يمكنني تصدير المنيو إلى PDF؟", a: "نعم، يمكن توفير نسخة PDF للطباعة أو للاستخدام عند عدم توفر الإنترنت." },
+        // 🚀 السؤال الجديد
+        valueProposition: { q: "ماذا أحصل مقابل 49.90₪ شهرياً؟", a: "تحصل على منيو رقمي احترافي، إمكانية تعديل لامحدودة، رمز QR جاهز للطباعة، استضافة سريعة، ومساعد ذكاء اصطناعي (AI) لكتابة وصف الوجبات تلقائياً." },
         editAfterPublishing: { q: "هل يمكنني التعديل بعد النشر؟", a: "نعم، يمكنك تعديل الأقسام والوجبات والأسعار ثم إعادة نشر النسخة الأحدث." },
       },
     },
@@ -133,8 +133,6 @@ export const translations = {
     haatLink: "קישור למסעדה ב-HAAT",
     socialWhatsapp: "מספר וואטסאפ להזמנות",
     socialInsta: "קישור לאינסטגרם",
-
-    // 🚀 מפתחות לעיר ורחוב
     cityPlaceholder: "עיר / יישוב (לדוגמה: עכו)",
     addressPlaceholder: "רחוב ומספר בית (לדוגמה: אנילביץ 9)",
     
@@ -165,7 +163,8 @@ export const translations = {
       },
       faq: {
         stopSubscription: { q: "מה קורה אם אני מפסיק את המנוי?", a: "התפריט יפסיק להיות זמין לציבור, ותוכלו לחזור בהמשך, לחדש את המנוי ולהמשיך לערוך." },
-        exportPdf: { q: "אפשר לייצא את התפריט ל-PDF?", a: "כן, אפשר לספק גרסת PDF להדפסה או לשימוש כשאין חיבור לאינטרנט." },
+        // 🚀 עברית
+        valueProposition: { q: "מה אני מקבל תמורת 49.90 ₪ בחודש?", a: "תפריט דיגיטלי מקצועי, עריכה ללא הגבלה, קוד QR להדפסה, אחסון מהיר, ועוזר בינה מלאכותית (AI) לכתיבת תיאורי מנות." },
         editAfterPublishing: { q: "אפשר לערוך אחרי הפרסום?", a: "כן, אפשר לעדכן מנות, מחירים וקטגוריות ואז לפרסם מחדש את הגרסה המעודכנת." },
       },
     },
@@ -256,8 +255,6 @@ export const translations = {
     haatLink: "HAAT Link",
     socialWhatsapp: "WhatsApp Number for Orders",
     socialInsta: "Instagram Link",
-
-    // 🚀 City & Address Keys
     cityPlaceholder: "City (e.g., Acre)",
     addressPlaceholder: "Street & Number (e.g., 9th Ave)",
 
@@ -288,7 +285,8 @@ export const translations = {
       },
       faq: {
         stopSubscription: { q: "What happens if I stop my subscription?", a: "Your menu will no longer stay publicly published, but you can come back later, renew your subscription, and continue editing." },
-        exportPdf: { q: "Can I export the menu to PDF?", a: "Yes, a PDF version can be provided for printing or for use when internet access is unavailable." },
+        // 🚀 English
+        valueProposition: { q: "What do I get for 49.90₪ a month?", a: "You get a professional digital menu, unlimited editing, a ready-to-print QR code, fast hosting, and an AI assistant to automatically write dish descriptions." },
         editAfterPublishing: { q: "Can I edit after publishing?", a: "Yes, you can update items, prices, and categories, then republish the latest version." },
       },
     },

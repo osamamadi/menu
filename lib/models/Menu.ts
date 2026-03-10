@@ -12,16 +12,15 @@ const MenuSchema = new mongoose.Schema({
   },
   restaurantName: { type: String, required: true },
   restaurantType: String, 
-  menuLanguage: String, 
-  city: String, // 🚀 الحقل الجديد
-  address: String, // 🚀 الحقل الجديد
+  city: String, 
+  address: String, 
   openingDays: String,
   openingHours: String,
   phone: String,
   logo: String,
-  backgroundPic: String, // 🚀 صورة الغلاف
-  shortDescription: String, // 🚀 الوصف القصير
-  socials: {               // 🚀 روابط التواصل
+  backgroundPic: String, 
+  shortDescription: String, 
+  socials: {               
     haat: String,
     whatsapp: String,
     insta: String

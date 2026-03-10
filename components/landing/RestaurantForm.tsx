@@ -16,7 +16,6 @@ export default function RestaurantForm({ t, info, setInfo, handleContinue, formR
               placeholder={t.namePlaceholder || "اسم المطعم"}
               value={info.restaurantName || ''}
               onChange={(e) => setInfo({ ...info, restaurantName: e.target.value })}
-              // 🚀 إزالة dir="auto" وإضافة text-start
               className="w-full p-4 ps-8 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500 text-start"
             />
           </div>
@@ -28,24 +27,11 @@ export default function RestaurantForm({ t, info, setInfo, handleContinue, formR
               placeholder={t.restTypePlaceholder || "نوع المطعم (مثال: مقهى، إيطالي...)"}
               value={info.restaurantType || ''}
               onChange={(e) => setInfo({ ...info, restaurantType: e.target.value })}
-              // 🚀 إزالة dir="auto" وإضافة text-start
               className="w-full p-4 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold placeholder-gray-500 text-start"
             />
           </div>
-
-          {/* 3. لغة المنيو */}
-          <div className="w-full">
-            <label className="block text-sm font-bold text-gray-700 mb-2 px-1 text-start">{t.menuLangLabel || "لغة المنيو الأساسية"}</label>
-            <select
-              value={info.menuLanguage || 'ar'}
-              onChange={(e) => setInfo({ ...info, menuLanguage: e.target.value })}
-              className="w-full p-4 rounded-2xl bg-[#fdfbf7] border border-[#eee9df] focus:bg-white focus:border-[#203c25] outline-none transition-all text-black font-bold appearance-none cursor-pointer text-start"
-            >
-              <option value="ar">العربية (Arabic)</option>
-              <option value="he">עברית (Hebrew)</option>
-              <option value="en">English</option>
-            </select>
-          </div>
+          
+          {/* 🚀 تم إزالة حقل لغة المنيو من هنا */}
         </div>
 
         <button onClick={handleContinue} className="w-full bg-[#203c25] hover:bg-[#152718] text-[#fdfbf7] font-black py-4 rounded-2xl text-xl shadow-lg transition-transform hover:scale-105 active:scale-95 mt-6">

@@ -6,7 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   CircleHelp,
-  FileText,
+  Sparkles, // 🚀 الأيقونة الجديدة للـ Value Proposition
   Headset,
   MessageCircleMore,
   PencilLine,
@@ -28,7 +28,7 @@ const iconMap = {
   usedByRestaurants: UtensilsCrossed,
   securePayment: BadgeCheck,
   stopSubscription: ShieldCheck,
-  exportPdf: FileText,
+  valueProposition: Sparkles, // 🚀 ربطنا الـ Key الجديد بالأيقونة
   editAfterPublishing: PencilLine,
 } as const;
 
@@ -46,7 +46,7 @@ export default function TrustFaqContactSection({ lang, direction }: Props) {
 
   const faqItems = [
     { key: "stopSubscription", ...section.faq.stopSubscription },
-    { key: "exportPdf", ...section.faq.exportPdf },
+    { key: "valueProposition", ...section.faq.valueProposition }, // 🚀 الـ Key الجديد
     { key: "editAfterPublishing", ...section.faq.editAfterPublishing },
   ] as const;
 

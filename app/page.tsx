@@ -58,10 +58,10 @@ export default function LandingPage() {
 
   const [uploadingLogo, setUploadingLogo] = useState(false);
   
+  // 🚀 تم إزالة menuLanguage من هنا
   const [info, setInfo] = useState({
     restaurantName: '',
     restaurantType: '', 
-    menuLanguage: lang, 
     location: '',       
     openingDays: '',    
     openingHours: '',   
@@ -71,9 +71,7 @@ export default function LandingPage() {
     theme: { primary: '#203c25', light: '#f4f1ea' }
   });
 
-  useEffect(() => {
-    setInfo(prev => ({ ...prev, menuLanguage: lang }));
-  }, [lang]);
+  // 🚀 تم إزالة الـ useEffect الذي كان يقوم بتحديث الـ menuLanguage
 
   const scrollToForm = () => {
     formRef.current?.scrollIntoView({ behavior: 'smooth' });

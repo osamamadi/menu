@@ -1,4 +1,3 @@
-// app/builder/page.tsx
 "use client";
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -35,10 +34,10 @@ export default function BuilderPage() {
 
   const t = translations[lang];
 
+  // 🚀 تم إزالة menuLanguage من هنا
   const [menuData, setMenuData] = useState({
     restaurantName: '',
     restaurantType: '', 
-    menuLanguage: 'ar', 
     city: '', 
     address: '', 
     isHomeBusiness: false,
@@ -68,8 +67,6 @@ export default function BuilderPage() {
   const [isChecking, setIsChecking] = useState(true);
 
   const [currentStep, setCurrentStep] = useState<number>(1); 
-  
-  // 🚀 حالة إظهار/إخفاء نسبة التقدم
   const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
@@ -161,7 +158,6 @@ export default function BuilderPage() {
 
   const progressPercentage = calculateProgress();
 
-  // 🚀 مراقبة التغييرات في التقدم لإظهار النسبة المئوية لمدة 4 ثوانٍ
   useEffect(() => {
     if (isChecking) return;
     
@@ -181,26 +177,18 @@ export default function BuilderPage() {
     <main dir={direction} className="flex flex-col min-h-screen bg-[#fdfbf7] font-sans selection:bg-[#d8cbb8]">
       <NavBar t={t} lang={lang} setLang={handleLangChange} />
       
-      {/* 🚀 شريط التقدم بدون overflow-hidden ليسمح بظهور الـ Tooltip */}
       <div className="w-full bg-[#e8e2d2] h-3 sm:h-4 sticky top-0 z-40 shadow-inner overflow-visible">
         <div 
           className="h-full bg-gradient-to-r from-[#203c25] via-[#3a6b43] to-[#203c25] transition-all duration-700 ease-out relative flex items-center justify-end"
           style={{ width: `${progressPercentage}%` }}
         >
-          {/* 🚀 النقطة المضيئة والمربع المنبثق (Tooltip) */}
           <div className="relative flex flex-col items-center justify-center transform rtl:-translate-x-1/2 ltr:translate-x-1/2 z-50">
-            
-            {/* النقطة */}
             <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full shadow-[0_0_15px_rgba(32,60,37,0.9)] border-[4px] sm:border-[5px] border-[#203c25]"></div>
             
-            {/* المربع الذي يظهر النسبة المئوية */}
             <div className={`absolute top-full mt-2 sm:mt-2.5 bg-[#203c25] text-white text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-md shadow-lg transition-all duration-500 flex items-center justify-center min-w-[40px] ${showTooltip ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'}`}>
               {progressPercentage}%
-              
-              {/* المثلث الصغير الذي يربط المربع بالنقطة */}
               <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[5px] border-r-[5px] border-b-[6px] border-transparent border-b-[#203c25]"></div>
             </div>
-
           </div>
         </div>
       </div>
